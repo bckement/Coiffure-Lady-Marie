@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coiffure Lady Marie | Salon de Coiffure & Tresses à Laval</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#EFE8DC',
+            charcoal: '#1C1917',
+            charcoalSoft: '#292524',
+            gold: '#C49A45',
+            goldDark: '#9A762E',
+            emeraldTrust: '#166534',
+            borderWarm: '#E5DCCD'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1C1917;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .glass-header {
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.28s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-white overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-xs sm:max-w-sm w-full pointer-events-none"></div>
+
+  <!-- 1. LIVE PROMO BANNER -->
+  <div id="promoBanner" class="bg-charcoal text-cream text-xs sm:text-sm py-2.5 px-4 relative z-50 border-b border-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 pr-6">
+      <span id="promoBannerText" class="font-medium tracking-wide text-center">
+        ✨ -15% sur les Boho & Knotless Braids avec le code
+      </span>
+      <button onclick="copyText(state.promo.code, 'Code promo')" class="inline-flex items-center gap-1.5 bg-gold/20 hover:bg-gold/30 text-gold border border-gold/60 font-bold px-2.5 py-0.5 rounded-full text-xs transition cursor-pointer">
+        <span id="promoBannerCode">GLOW15</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+      </button>
+    </div>
+    <button onclick="document.getElementById('promoBanner').classList.add('hidden')" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white p-1" aria-label="Dismiss promo">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="sticky top-0 z-40 glass-header border-b border-borderWarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <a href="#" onclick="switchAppMode('client')" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 rounded-full bg-charcoal text-gold flex items-center justify-center font-serif-luxury font-bold text-lg border border-gold/50 shadow-sm group-hover:scale-105 transition">
+          LM
+        </div>
+        <div>
+          <div class="font-serif-luxury text-lg sm:text-2xl font-bold text-charcoal leading-none tracking-tight">Coiffure Lady Marie</div>
+          <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-stone-600 mt-1">
+            <span class="text-gold font-bold">★ 4.9</span>
+            <span data-i18n="reviews_badge">(358 avis)</span>
+            <span class="hidden sm:inline">• Laval, QC</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav id="desktopNav" class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-700">
+        <a href="#services" class="hover:text-goldDark transition" data-i18n="nav_services">Services</a>
+        <a href="#guide-tailles" class="hover:text-goldDark transition" data-i18n="nav_guide">Guide Tailles</a>
+        <a href="#equipe" class="hover:text-goldDark transition" data-i18n="nav_team">Équipe</a>
+        <a href="#galerie" class="hover:text-goldDark transition" data-i18n="nav_gallery">Galerie</a>
+        <a href="#avis" class="hover:text-goldDark transition" data-i18n="nav_reviews">Avis</a>
+        <a href="#adresse" class="hover:text-goldDark transition" data-i18n="nav_contact">Adresse</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- FR | EN Switcher -->
+        <div class="inline-flex rounded-xl border border-borderWarm bg-white p-0.5" role="group">
+          <button onclick="setLanguage('fr')" id="langFr" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-charcoal text-gold transition">FR</button>
+          <button onclick="setLanguage('en')" id="langEn" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold text-stone-600 hover:text-charcoal transition">EN</button>
+        </div>
+
+        <!-- Prix Photo Button -->
+        <button onclick="toggleChatDrawer(true)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sand hover:bg-borderWarm/70 text-charcoal text-xs font-bold transition">
+          <svg class="w-4 h-4 text-goldDark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          <span data-i18n="btn_prix_photo">Prix Photo</span>
+        </button>
+
+        <!-- Espace Pro Owner Toggle -->
+        <button onclick="toggleAppMode()" id="modeToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-charcoal/20 bg-white hover:bg-sand text-charcoal text-xs font-bold transition">
+          <span class="w-2 h-2 rounded-full bg-emeraldTrust"></span>
+          <span id="modeToggleLabel">Espace Pro</span>
+        </button>
+
+        <!-- Book CTA -->
+        <button onclick="openBookingModal()" class="hidden md:inline-flex items-center gap-1.5 bg-charcoal hover:bg-charcoalSoft text-cream px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">
+          <span data-i18n="btn_book">Réserver</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- CLIENT EXPERIENCE VIEW                                              -->
+  <!-- =================================================================== -->
+  <main id="clientView" class="pb-24 sm:pb-12">
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-charcoal text-cream overflow-hidden">
+      <div class="absolute inset-0 opacity-25 pointer-events-none" style="background: radial-gradient(circle at 80% 15%, #C49A45 0%, transparent 45%), radial-gradient(circle at 10% 85%, #166534 0%, transparent 40%);"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold text-xs font-semibold uppercase tracking-wider">
+            <span>Laval • Pont-Viau</span>
+            <span>•</span>
+            <span data-i18n="hero_badge">Tresses, Locs & Perruques</span>
+          </div>
+          <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+            <span data-i18n="hero_title_1">L’élégance de vos cheveux,</span>
+            <span class="italic text-gold font-normal" data-i18n="hero_title_2">sublimée avec soin.</span>
+          </h1>
+          <p class="text-stone-300 text-base sm:text-lg max-w-xl leading-relaxed" data-i18n="hero_sub">
+            Réservez votre rendez-vous en ligne, envoyez une photo pour connaître votre prix fixe avant d’arriver, et payez votre acompte par Interac en toute simplicité.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button onclick="openBookingModal()" class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldDark text-charcoal font-bold px-7 py-4 rounded-2xl text-base shadow-lg transition">
+              <span data-i18n="hero_cta_book">Réserver un rendez-vous</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+            </button>
+            <button onclick="toggleChatDrawer(true)" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold px-6 py-4 rounded-2xl text-base transition">
+              <span data-i18n="hero_cta_prix">💬 Demander un Prix Photo</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+            <div>
+              <div class="font-serif-luxury text-2xl font-bold text-gold">4.9 ★</div>
+              <div class="text-xs text-stone-400" data-i18n="stat_reviews">358 avis vérifiés</div>
+            </div>
+            <div>
+              <div class="font-serif-luxury text-2xl font-bold text-white">Interac</div>
+              <div class="text-xs text-stone-400" data-i18n="stat_deposit">Acompte 30 $ auto</div>
+            </div>
+            <div>
+              <div class="font-serif-luxury text-2xl font-bold text-white">16+</div>
+              <div class="text-xs text-stone-400" data-i18n="stat_services">Styles & soins</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Policy Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-charcoalSoft/95 border border-gold/30 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-gold" data-i18n="pol_tag">Confiance & Clarté</span>
+                <h2 class="font-serif-luxury text-2xl font-bold text-white mt-0.5" data-i18n="pol_title">Notre politique de réservation</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emeraldTrust/30 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold whitespace-nowrap" data-i18n="open_hours_pill">Mer-Sam 9h</span>
+            </div>
+            <ul class="space-y-3 text-sm text-stone-300">
+              <li class="flex items-start gap-2.5 bg-white/5 p-3 rounded-2xl border border-white/10">
+                <span class="text-gold mt-0.5">✓</span>
+                <span data-i18n="pol_1"><strong class="text-white">Prix de départ transparents :</strong> Tout peut être inclus (option mèches +25 $).</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-white/5 p-3 rounded-2xl border border-white/10">
+                <span class="text-gold mt-0.5">✓</span>
+                <span data-i18n="pol_2"><strong class="text-white">Prix fixe via photo :</strong> Envoyez votre photo d’inspiration directement ici pour éviter toute surprise.</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-white/5 p-3 rounded-2xl border border-white/10">
+                <span class="text-gold mt-0.5">✓</span>
+                <span data-i18n="pol_3"><strong class="text-white">Acompte 30 $ sécurisé :</strong> Virement Interac auto-dépôt à ladymarie0505@gmail.com.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SMART SERVICE MENU (16 SERVICES) -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-goldDark" data-i18n="srv_kicker">Menu des prestations</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-charcoal mt-1" data-i18n="srv_title">Nos Services & Tarifs</h2>
+          <p class="text-stone-600 text-sm sm:text-base mt-1.5 max-w-2xl" data-i18n="srv_sub">
+            Filtrez par catégorie, recherchez un style ou choisissez selon le temps dont vous disposez.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+          <button onclick="document.getElementById('guide-tailles').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 rounded-2xl bg-sand hover:bg-borderWarm border border-gold/40 text-charcoal text-xs sm:text-sm font-bold transition whitespace-nowrap">
+            📏 <span data-i18n="btn_guide_short">Guide Tailles & Longueurs</span>
+          </button>
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="serviceSearch" oninput="renderServices()" placeholder="Rechercher (Boho, Locs...)" class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-white border border-borderWarm text-sm focus:outline-none focus:border-gold transition" />
+            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="bg-white border border-borderWarm rounded-3xl p-4 mb-8 shadow-sm space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Category Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+            <button onclick="setCatFilter('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gold whitespace-nowrap transition" data-i18n="cat_all">Tous (16)</button>
+            <button onclick="setCatFilter('braids')" data-cat="braids" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-borderWarm whitespace-nowrap transition" data-i18n="cat_braids">Tresses & Braids</button>
+            <button onclick="setCatFilter('locs')" data-cat="locs" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-borderWarm whitespace-nowrap transition" data-i18n="cat_locs">Locs & Twists</button>
+            <button onclick="setCatFilter('wigs_care')" data-cat="wigs_care" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-borderWarm whitespace-nowrap transition" data-i18n="cat_wigs">Perruques / Enfants / Soins</button>
+          </div>
+
+          <!-- Duration Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 lg:pt-0 border-t lg:border-t-0 border-borderWarm">
+            <span class="text-[11px] font-bold uppercase text-stone-500 mr-1 whitespace-nowrap" data-i18n="dur_lbl">Durée :</span>
+            <button onclick="setDurFilter('all')" data-dur="all" class="dur-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-gold text-charcoal whitespace-nowrap transition" data-i18n="dur_all">Toutes</button>
+            <button onclick="setDurFilter('short')" data-dur="short" class="dur-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream border border-borderWarm text-stone-700 hover:bg-sand whitespace-nowrap transition">&lt; 2h</button>
+            <button onclick="setDurFilter('medium')" data-dur="medium" class="dur-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream border border-borderWarm text-stone-700 hover:bg-sand whitespace-nowrap transition">2h–3h</button>
+            <button onclick="setDurFilter('long')" data-dur="long" class="dur-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream border border-borderWarm text-stone-700 hover:bg-sand whitespace-nowrap transition">4h+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. INTERACTIVE LENGTH & BRAID SIZE GUIDE -->
+    <section id="guide-tailles" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+      <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-10 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-goldDark" data-i18n="guide_kicker">Comparateur interactif</span>
+            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-charcoal mt-1" data-i18n="guide_title">Guide des Longueurs & Grosseurs</h2>
+            <p class="text-stone-600 text-sm mt-1" data-i18n="guide_sub">Comparez avant de réserver pour connaître le temps estimé et les suppléments éventuels.</p>
+          </div>
+          <div class="inline-flex rounded-2xl bg-sand p-1 border border-borderWarm self-start">
+            <button onclick="setGuideTab('length')" id="gTabLen" class="px-4 py-2 rounded-xl text-xs font-bold bg-charcoal text-gold transition" data-i18n="guide_tab_len">Longueurs</button>
+            <button onclick="setGuideTab('size')" id="gTabSize" class="px-4 py-2 rounded-xl text-xs font-bold text-charcoal hover:bg-borderWarm/60 transition" data-i18n="guide_tab_size">Grosseur des sections</button>
+          </div>
+        </div>
+
+        <div id="guideLenPanel" class="grid md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-cream border-2 border-gold/60 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex justify-between items-center"><span class="px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark text-xs font-bold" data-i18n="len_std">Standard inclus</span><span class="text-xs font-bold text-stone-500">18"–22"</span></div>
+              <h3 class="font-serif-luxury text-2xl font-bold text-charcoal" data-i18n="len_mid">Mi-Dos (Mid-Back)</h3>
+              <p class="text-xs text-stone-600 leading-relaxed" data-i18n="len_mid_d">Longueur classique incluse dans nos tarifs de départ (Knotless, Box, Boho, Fulani).</p>
+            </div>
+            <div class="pt-3 border-t border-borderWarm flex justify-between items-center text-xs font-bold">
+              <span class="text-emeraldTrust">+0 $</span>
+              <button onclick="openBookingModal('Knotless Braids')" class="text-charcoal underline hover:text-goldDark" data-i18n="guide_book_btn">Réserver →</button>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-cream border border-borderWarm hover:border-gold flex flex-col justify-between space-y-4 transition">
+            <div class="space-y-2">
+              <div class="flex justify-between items-center"><span class="px-2.5 py-0.5 rounded-full bg-sand text-charcoal text-xs font-bold" data-i18n="len_ext">Option Extra</span><span class="text-xs font-bold text-stone-500">26"–30"</span></div>
+              <h3 class="font-serif-luxury text-2xl font-bold text-charcoal" data-i18n="len_waist">Taille (Waist-Length)</h3>
+              <p class="text-xs text-stone-600 leading-relaxed" data-i18n="len_waist_d">Plus de volume et de longueur. Prévoir ~30 min supplémentaires.</p>
+            </div>
+            <div class="pt-3 border-t border-borderWarm flex justify-between items-center text-xs font-bold">
+              <span class="text-goldDark">+20 $</span>
+              <button onclick="openBookingWithAddon('length')" class="text-charcoal underline hover:text-goldDark" data-i18n="guide_book_ext">Réserver +20 $ →</button>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-cream border border-borderWarm hover:border-gold flex flex-col justify-between space-y-4 transition">
+            <div class="space-y-2">
+              <div class="flex justify-between items-center"><span class="px-2.5 py-0.5 rounded-full bg-charcoal text-gold text-xs font-bold" data-i18n="len_quote">Prix Photo</span><span class="text-xs font-bold text-stone-500">34"–38"+</span></div>
+              <h3 class="font-serif-luxury text-2xl font-bold text-charcoal" data-i18n="len_butt">Hanches (Butt-Length)</h3>
+              <p class="text-xs text-stone-600 leading-relaxed" data-i18n="len_butt_d">Maxi longueur glamour. Envoyez une photo pour confirmer les mèches nécessaires.</p>
+            </div>
+            <div class="pt-3 border-t border-borderWarm flex justify-between items-center text-xs font-bold">
+              <span class="text-stone-600">+35 $ – 50 $</span>
+              <button onclick="openQuoteFor('Knotless Braids (Butt-Length)')" class="text-goldDark underline" data-i18n="guide_ask_btn">Demander le prix →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="guideSizePanel" class="hidden grid md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-cream border border-borderWarm space-y-2">
+            <div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-full bg-sand text-charcoal text-xs font-bold">Large</span><span class="text-xs text-stone-500">~3h</span></div>
+            <h3 class="font-serif-luxury text-2xl font-bold text-charcoal">Sections Larges</h3>
+            <p class="text-xs text-stone-600">Look moderne, pose rapide et très légère sur le cuir chevelu.</p>
+            <div class="pt-2 text-xs font-bold text-emeraldTrust">Inclus au tarif de base</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-cream border-2 border-gold/60 space-y-2">
+            <div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark text-xs font-bold">Medium (Populaire)</span><span class="text-xs text-stone-500">~4h</span></div>
+            <h3 class="font-serif-luxury text-2xl font-bold text-charcoal">Sections Moyennes</h3>
+            <p class="text-xs text-stone-600">Équilibre idéal entre tenue (6–8 semaines), volume et confort.</p>
+            <div class="pt-2 text-xs font-bold text-emeraldTrust">Inclus au tarif de base</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-cream border border-borderWarm space-y-2">
+            <div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-full bg-charcoal text-gold text-xs font-bold">Small</span><span class="text-xs text-stone-500">~5h–6h</span></div>
+            <h3 class="font-serif-luxury text-2xl font-bold text-charcoal">Sections Fines</h3>
+            <p class="text-xs text-stone-600">Finition ultra-fine. Créneau matinal recommandé (9h00).</p>
+            <div class="pt-2 text-xs font-bold text-goldDark">Sur Prix Photo (+25 $ à +40 $)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section id="equipe" class="bg-sand/60 border-y border-borderWarm py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-goldDark" data-i18n="team_kicker">Savoir-faire</span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-charcoal mt-1" data-i18n="team_title">Notre Équipe</h2>
+        </div>
+        <div id="teamGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY & REVIEWS -->
+    <section id="galerie" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Gallery -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-goldDark">Portfolio</span>
+            <h2 class="font-serif-luxury text-3xl font-bold text-charcoal mt-1" data-i18n="gal_title">Réalisations du Salon</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div onclick="openBookingModal('Knotless Braids')" class="cursor-pointer group relative rounded-3xl overflow-hidden bg-charcoal aspect-[4/5] p-5 flex flex-col justify-between border border-borderWarm shadow-sm">
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent z-10"></div>
+              <div class="absolute inset-0 flex items-center justify-center opacity-35 group-hover:scale-105 transition">
+                <svg class="w-36 h-36 text-gold" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M60 15 C35 15, 25 45, 25 85 M60 15 C85 15, 95 45, 95 85 M60 15 C48 35, 45 65, 42 105 M60 15 C72 35, 75 65, 78 105 M60 15 L60 110" stroke-linecap="round"/></svg>
+              </div>
+              <span class="relative z-20 self-start px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold">4h • 130 $</span>
+              <div class="relative z-20"><h3 class="font-serif-luxury text-xl font-bold text-white">Knotless Braids</h3><p class="text-xs text-gold">Réserver →</p></div>
+            </div>
+            <div onclick="openBookingModal('Cornrows avec design')" class="cursor-pointer group relative rounded-3xl overflow-hidden bg-charcoalSoft aspect-[4/5] p-5 flex flex-col justify-between border border-borderWarm shadow-sm">
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent z-10"></div>
+              <div class="absolute inset-0 flex items-center justify-center opacity-35 group-hover:scale-105 transition">
+                <svg class="w-36 h-36 text-gold" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M25 35 Q60 10 95 35 M20 55 Q60 25 100 55 M25 75 Q60 45 95 75 M35 95 Q60 70 85 95" stroke-linecap="round"/></svg>
+              </div>
+              <span class="relative z-20 self-start px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold">1h20 • 120 $</span>
+              <div class="relative z-20"><h3 class="font-serif-luxury text-xl font-bold text-white">Cornrows Design</h3><p class="text-xs text-gold">Réserver →</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div id="avis" class="lg:col-span-5 bg-white border border-borderWarm rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-borderWarm pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-goldDark">Confiance</span>
+              <h2 class="font-serif-luxury text-2xl font-bold text-charcoal mt-0.5" data-i18n="rev_title">Avis Clientes</h2>
+            </div>
+            <div class="text-right">
+              <div class="font-serif-luxury text-3xl font-bold text-charcoal">4.9 <span class="text-gold">★</span></div>
+              <div class="text-xs text-stone-500">358 avis</div>
+            </div>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-2"><span class="w-7 font-bold">5 ★</span><div class="flex-1 h-2 bg-sand rounded-full overflow-hidden"><div class="bg-gold h-full" style="width:95%"></div></div><span class="w-7 text-right text-stone-500">342</span></div>
+            <div class="flex items-center gap-2"><span class="w-7 font-bold">4 ★</span><div class="flex-1 h-2 bg-sand rounded-full overflow-hidden"><div class="bg-gold h-full" style="width:4%"></div></div><span class="w-7 text-right text-stone-500">13</span></div>
+            <div class="flex items-center gap-2"><span class="w-7 font-bold">3 ★</span><div class="flex-1 h-2 bg-sand rounded-full overflow-hidden"><div class="bg-gold h-full" style="width:1%"></div></div><span class="w-7 text-right text-stone-500">1</span></div>
+          </div>
+          <div class="space-y-3 pt-1">
+            <div class="p-4 rounded-2xl bg-cream border border-borderWarm text-xs sm:text-sm space-y-1">
+              <div class="flex justify-between font-bold text-charcoal"><span>Nadia K.</span><span class="text-gold">★★★★★</span></div>
+              <p class="text-stone-600">« Meilleur salon à Laval ! Marie et Bintou sont douces et rapides. Super pratique d’envoyer une photo et payer l’acompte par Interac ici. »</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream border border-borderWarm text-xs sm:text-sm space-y-1">
+              <div class="flex justify-between font-bold text-charcoal"><span>Stéphanie M.</span><span class="text-gold">★★★★★</span></div>
+              <p class="text-stone-600">« Salon propre et accueillant sur Boul. de la Concorde. Le Loc Detox a redonné vie à mes locs ! »</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION / FOOTER -->
+    <footer id="adresse" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+      <div class="bg-charcoal text-cream rounded-3xl p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-6 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Coiffure Lady Marie Inc.</span>
+          <h2 class="font-serif-luxury text-3xl font-bold text-white">251 Boul. de la Concorde O</h2>
+          <p class="text-stone-300 text-sm">Laval, Québec H7N 6H5 (Pont-Viau)</p>
+          <div class="flex flex-wrap gap-4 text-sm pt-2">
+            <a href="tel:5148246575" class="text-gold font-bold hover:underline">📞 (514) 824-6575</a>
+            <a href="mailto:ladymarie0505@gmail.com" class="text-stone-300 hover:text-white">✉️ ladymarie0505@gmail.com</a>
+          </div>
+        </div>
+        <div class="md:col-span-6 flex flex-col sm:flex-row md:justify-end gap-3">
+          <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-3 text-xs text-stone-200">
+            <div class="font-bold text-gold uppercase mb-1" data-i18n="hours_title">Heures d’ouverture</div>
+            <div>Mer – Sam : 9h00 – 19h00</div>
+            <div>Dim – Mar : Sur rendez-vous</div>
+          </div>
+          <a href="https://maps.google.com/?q=251+Boul.+de+la+Concorde+O+Laval,+Quebec+H7N6H5" target="_blank" rel="noopener noreferrer" class="bg-gold hover:bg-goldDark text-charcoal font-bold px-5 py-3 rounded-2xl text-sm flex items-center justify-center transition">
+            Google Maps →
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Sticky Bar -->
+    <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 glass-header border-t border-borderWarm px-4 py-3 flex gap-2.5">
+      <button onclick="toggleChatDrawer(true)" class="flex-1 py-3 rounded-xl bg-sand border border-borderWarm text-charcoal font-bold text-xs">
+        💬 <span data-i18n="btn_prix_photo">Prix Photo</span>
+      </button>
+      <button onclick="openBookingModal()" class="flex-[1.4] py-3 rounded-xl bg-charcoal text-gold font-bold text-sm shadow-md">
+        <span data-i18n="btn_book">Réserver</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- 7. OWNER DASHBOARD ("ESPACE PRO")                                   -->
+  <!-- =================================================================== -->
+  <section id="ownerView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-24">
+    <div class="bg-charcoal text-cream rounded-3xl p-6 sm:p-8 mb-6 border border-gold/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-gold">Espace Pro • Sauvegarde locale</span>
+        <h2 class="font-serif-luxury text-3xl font-bold text-white mt-0.5">Gestion Coiffure Lady Marie</h2>
+      </div>
+      <button onclick="switchAppMode('client')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 self-start sm:self-auto">
+        ← Vue Cliente
+      </button>
+    </div>
+
+    <!-- Owner KPIs -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white border border-borderWarm rounded-2xl p-4"><div class="text-xs text-stone-500 font-semibold">RDV du jour</div><div id="kpiAppts" class="font-serif-luxury text-3xl font-bold text-charcoal mt-1">0</div></div>
+      <div class="bg-white border border-borderWarm rounded-2xl p-4"><div class="text-xs text-stone-500 font-semibold">Demandes Prix</div><div id="kpiQuotes" class="font-serif-luxury text-3xl font-bold text-goldDark mt-1">0</div></div>
+      <div class="bg-white border border-borderWarm rounded-2xl p-4"><div class="text-xs text-stone-500 font-semibold">Promo Active</div><div id="kpiPromo" class="font-serif-luxury text-3xl font-bold text-emeraldTrust mt-1">GLOW15</div></div>
+      <div class="bg-white border border-borderWarm rounded-2xl p-4"><div class="text-xs text-stone-500 font-semibold">Revenus Estimés</div><div id="kpiRev" class="font-serif-luxury text-3xl font-bold text-charcoal mt-1">0 $</div></div>
+    </div>
+
+    <!-- Owner Tabs -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar mb-6">
+      <button onclick="setOwnerTab('schedule')" data-otab="schedule" class="otab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gold whitespace-nowrap">📅 Agenda</button>
+      <button onclick="setOwnerTab('quotes')" data-otab="quotes" class="otab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-borderWarm text-charcoal whitespace-nowrap">💬 Prix Photo</button>
+      <button onclick="setOwnerTab('promos')" data-otab="promos" class="otab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-borderWarm text-charcoal whitespace-nowrap">🏷️ Promos & Services</button>
+    </div>
+
+    <!-- Tab: Schedule -->
+    <div id="oTabSchedule" class="bg-white border border-borderWarm rounded-3xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h3 class="font-serif-luxury text-2xl font-bold text-charcoal">Planning chronologique</h3>
+        <select id="oStylistFilter" onchange="renderOwnerSchedule()" class="px-3 py-2 rounded-xl border border-borderWarm bg-cream text-xs font-bold">
+          <option value="all">Toutes les coiffeuses</option>
+          <option value="Marie">Marie</option>
+          <option value="Bintou">Bintou</option>
+          <option value="Aminata">Aminata</option>
+          <option value="Vanessa">Vanessa</option>
+        </select>
+      </div>
+      <div id="ownerScheduleList" class="space-y-3"></div>
+    </div>
+
+    <!-- Tab: Quotes -->
+    <div id="oTabQuotes" class="hidden grid lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-white border border-borderWarm rounded-3xl p-4 space-y-2.5" id="ownerQuotesList"></div>
+      <div class="lg:col-span-7 bg-white border border-borderWarm rounded-3xl p-5" id="ownerQuoteDetail"></div>
+    </div>
+
+    <!-- Tab: Promos & Services -->
+    <div id="oTabPromos" class="hidden grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-5 bg-white border border-borderWarm rounded-3xl p-5 space-y-4">
+        <h3 class="font-serif-luxury text-2xl font-bold text-charcoal">Modifier la Promotion</h3>
+        <form onsubmit="savePromo(event)" class="space-y-3">
+          <label class="flex items-center justify-between bg-cream p-3 rounded-xl border border-borderWarm text-sm font-semibold">
+            <span>Afficher la bannière</span>
+            <input type="checkbox" id="pActive" class="w-5 h-5 accent-charcoal" />
+          </label>
+          <input type="text" id="pCode" placeholder="Code promo" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm font-bold uppercase" />
+          <input type="number" id="pPercent" min="5" max="70" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm font-bold" />
+          <input type="text" id="pText" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream text-sm" />
+          <button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-gold font-bold text-sm">Publier la promo</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7 bg-white border border-borderWarm rounded-3xl p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif-luxury text-2xl font-bold text-charcoal">Services & Tarifs</h3>
+          <button onclick="resetData()" class="text-xs font-semibold text-rose-600 hover:underline">Réinitialiser</button>
+        </div>
+        <form onsubmit="addService(event)" class="grid sm:grid-cols-12 gap-2 bg-cream p-3 rounded-2xl border border-borderWarm">
+          <input type="text" id="nsName" placeholder="Nom service" required class="sm:col-span-4 px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs font-semibold" />
+          <select id="nsCat" class="sm:col-span-3 px-2 py-2 rounded-xl bg-white border border-borderWarm text-xs font-semibold">
+            <option value="braids">Tresses & Braids</option>
+            <option value="locs">Locs & Twists</option>
+            <option value="wigs_care">Perruques & Soins</option>
+          </select>
+          <input type="number" id="nsHours" value="4" step="0.5" min="0.5" required class="sm:col-span-2 px-2 py-2 rounded-xl bg-white border border-borderWarm text-xs font-bold" />
+          <input type="number" id="nsPrice" placeholder="$" min="10" required class="sm:col-span-1 px-2 py-2 rounded-xl bg-white border border-borderWarm text-xs font-bold" />
+          <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-charcoal text-gold font-bold text-xs">+ Ajouter</button>
+        </form>
+        <div id="ownerServicesList" class="divide-y divide-borderWarm max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 5. IN-SITE "PRIX PHOTO & CHAT" DRAWER (FORMSUBMIT)                  -->
+  <!-- =================================================================== -->
+  <div id="chatDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleChatDrawer(false)" class="absolute inset-0 bg-charcoal/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col border-l border-borderWarm animate-fade-up">
+      <div class="bg-charcoal text-cream p-4 sm:p-5 flex items-center justify-between border-b border-gold/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gold text-charcoal font-serif-luxury font-bold flex items-center justify-center">M</div>
+          <div>
+            <h3 class="font-serif-luxury font-bold text-lg text-white">Prix Photo & Chat</h3>
+            <p class="text-xs text-emerald-400">● En ligne — ladymarie0505@gmail.com</p>
+          </div>
+        </div>
+        <button onclick="toggleChatDrawer(false)" class="p-2 rounded-xl bg-white/10 text-white">✕</button>
+      </div>
+
+      <div id="chatFeed" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <form onsubmit="submitPhotoQuote(event)" class="bg-sand border-t border-borderWarm p-4 space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="qClientName" placeholder="Votre nom *" required class="px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+          <input type="tel" id="qClientPhone" placeholder="Téléphone *" required class="px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="email" id="qClientEmail" placeholder="Courriel" class="px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+          <select id="qStyleSelect" class="px-2 py-2 rounded-xl bg-white border border-borderWarm text-xs font-semibold"></select>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <label class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-goldDark hover:underline">
+            📷 <span data-i18n="upload_photo">Joindre une photo</span>
+            <input type="file" id="qPhotoInput" accept="image/*" onchange="previewQuotePhoto(event)" class="hidden" />
+          </label>
+          <span id="qPhotoName" class="text-[11px] text-emeraldTrust font-semibold truncate max-w-[180px]"></span>
+        </div>
+
+        <img id="qPhotoPreview" class="hidden w-full h-28 object-cover rounded-xl border border-gold/50" alt="Aperçu" />
+
+        <div class="flex gap-2">
+          <input type="text" id="qMessage" placeholder="Détails (longueur, mèches...)" required class="flex-1 px-3 py-2.5 rounded-xl bg-white border border-borderWarm text-xs" />
+          <button type="submit" id="qSubmitBtn" class="px-4 py-2.5 rounded-xl bg-charcoal text-gold font-bold text-xs whitespace-nowrap">Envoyer →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 6. 4-STEP BOOKING & INTERAC CHECKOUT MODAL                          -->
+  <!-- =================================================================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeBookingModal()" class="fixed inset-0 bg-charcoal/75 backdrop-blur-xs"></div>
+    <div class="relative min-h-screen sm:min-h-0 sm:my-6 max-w-2xl mx-auto bg-cream sm:rounded-3xl shadow-2xl border border-borderWarm overflow-hidden flex flex-col">
+      <div class="bg-charcoal text-cream px-5 py-4 flex items-center justify-between border-b border-gold/30">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Réservation & Paiement</span>
+          <h3 class="font-serif-luxury text-2xl font-bold text-white" data-i18n="modal_title">Planifier votre rendez-vous</h3>
+        </div>
+        <button onclick="closeBookingModal()" class="p-2 rounded-xl bg-white/10 text-white">✕</button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div id="bStepsBar" class="bg-sand px-5 py-2.5 border-b border-borderWarm grid grid-cols-4 gap-1 text-[11px] font-bold">
+        <div id="bInd1" class="text-charcoal">1. Options</div>
+        <div id="bInd2" class="text-stone-400">2. Horaire</div>
+        <div id="bInd3" class="text-stone-400">3. Infos</div>
+        <div id="bInd4" class="text-stone-400">4. Payer</div>
+      </div>
+
+      <div class="p-5 flex-1 space-y-5">
+        <!-- STEP 1: Service & Add-ons -->
+        <div id="bStep1" class="space-y-4">
+          <select id="bServiceSelect" onchange="updateBookingUI()" class="w-full px-4 py-3 rounded-2xl bg-white border border-borderWarm font-bold text-sm text-charcoal"></select>
+          <div class="space-y-2">
+            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-borderWarm cursor-pointer">
+              <div class="flex items-center gap-3"><input type="checkbox" id="addHair" onchange="updateBookingUI()" class="w-4 h-4 accent-charcoal" /><div><div class="text-sm font-bold">Mèches incluses</div><div class="text-xs text-stone-500">Le salon fournit vos mèches</div></div></div>
+              <span class="text-sm font-bold text-goldDark">+25 $</span>
+            </label>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-borderWarm cursor-pointer">
+              <div class="flex items-center gap-3"><input type="checkbox" id="addWash" onchange="updateBookingUI()" class="w-4 h-4 accent-charcoal" /><div><div class="text-sm font-bold">Lavage & séchage</div><div class="text-xs text-stone-500">Ajoute 45 min au créneau</div></div></div>
+              <span class="text-sm font-bold text-goldDark">+30 $</span>
+            </label>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-borderWarm cursor-pointer">
+              <div class="flex items-center gap-3"><input type="checkbox" id="addLength" onchange="updateBookingUI()" class="w-4 h-4 accent-charcoal" /><div><div class="text-sm font-bold">Longueur extra (Taille)</div><div class="text-xs text-stone-500">Au-delà du mi-dos</div></div></div>
+              <span class="text-sm font-bold text-goldDark">+20 $</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- STEP 2: Stylist, Date & Time -->
+        <div id="bStep2" class="hidden space-y-4">
+          <div id="bStylistsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          <input type="date" id="bDate" onchange="renderTimeSlots(); updateBookingUI();" class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-bold" />
+          <div id="bSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- STEP 3: Client Info, Promo & Mandatory Prep Checklist -->
+        <div id="bStep3" class="hidden space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input type="text" id="bClientName" placeholder="Nom complet *" class="px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+            <input type="tel" id="bClientPhone" placeholder="Téléphone *" class="px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+          </div>
+          <input type="email" id="bClientEmail" placeholder="Courriel (pour confirmation)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+
+          <div class="flex gap-2">
+            <input type="text" id="bPromoInput" placeholder="Code promo (ex: GLOW15)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-bold uppercase" />
+            <button type="button" onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-charcoal text-gold text-xs font-bold">Appliquer</button>
+          </div>
+          <div id="bPromoMsg" class="text-xs font-bold hidden"></div>
+
+          <div class="p-4 rounded-2xl bg-sand border border-gold/50 space-y-2">
+            <div class="text-xs font-bold uppercase text-charcoal">📋 Liste de préparation obligatoire</div>
+            <ul id="bPrepList" class="text-xs text-stone-700 space-y-1"></ul>
+            <label class="flex items-start gap-2 pt-2 border-t border-borderWarm cursor-pointer">
+              <input type="checkbox" id="bPrepAgree" class="w-4 h-4 mt-0.5 accent-emeraldTrust" />
+              <span class="text-xs font-bold text-charcoal">J’accepte les consignes de préparation et le délai de grâce de 15 minutes. *</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- STEP 4: Payment & Interac Auto-Deposit -->
+        <div id="bStep4" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="setPayOpt('deposit')" id="payDepBtn" class="p-3 rounded-2xl border-2 border-charcoal bg-white text-left">
+              <div class="text-[10px] font-bold text-goldDark uppercase">Recommandé</div>
+              <div class="text-base font-bold">Acompte 30 $</div>
+              <div class="text-[11px] text-stone-500">Solde au salon</div>
+            </button>
+            <button type="button" onclick="setPayOpt('full')" id="payFullBtn" class="p-3 rounded-2xl border border-borderWarm bg-white text-left">
+              <div class="text-[10px] font-bold text-stone-400 uppercase">Complet</div>
+              <div class="text-base font-bold" id="payFullAmtLabel">Total 120 $</div>
+              <div class="text-[11px] text-stone-500">Tout réglé</div>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setPayMethod('interac')" id="mInterac" class="py-2.5 rounded-xl border-2 border-charcoal bg-white text-xs font-bold">🏦 Virement Interac</button>
+            <button type="button" onclick="setPayMethod('card')" id="mCard" class="py-2.5 rounded-xl border border-borderWarm bg-white text-xs font-semibold text-stone-600">💳 Carte / Apple Pay</button>
+          </div>
+
+          <div id="interacBox" class="p-4 rounded-2xl bg-emerald-50/70 border border-emeraldTrust/30 space-y-2.5">
+            <div class="flex justify-between items-center text-xs font-bold text-emeraldTrust">
+              <span>Dépôt automatique Interac</span>
+              <span id="interacAmtBadge" class="bg-emeraldTrust text-white px-2 py-0.5 rounded-lg">30 $</span>
+            </div>
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-borderWarm">
+              <span class="text-xs font-bold select-all">ladymarie0505@gmail.com</span>
+              <button type="button" onclick="copyText('ladymarie0505@gmail.com', 'Courriel Interac')" class="px-2.5 py-1 rounded-lg bg-sand text-xs font-bold">Copier</button>
+            </div>
+            <div class="text-[11px] text-stone-600">Référence : <strong id="interacRef">LM-001</strong></div>
+            <label class="flex items-center gap-2 cursor-pointer pt-1">
+              <input type="checkbox" id="interacSent" class="w-4 h-4 accent-emeraldTrust" />
+              <span class="text-xs font-bold text-emeraldTrust">J’ai envoyé le virement Interac</span>
+            </label>
+          </div>
+
+          <div id="cardBox" class="hidden p-4 rounded-2xl bg-white border border-borderWarm space-y-2">
+            <div class="text-xs font-bold text-charcoal">Carte / Apple Pay (Pré-autorisation démo)</div>
+            <input type="text" placeholder="4532 •••• •••• 8890" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-xs" />
+          </div>
+        </div>
+
+        <!-- CONFIRMATION -->
+        <div id="bSuccess" class="hidden text-center py-4 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emeraldTrust mx-auto flex items-center justify-center text-3xl font-bold">✓</div>
+          <h4 class="font-serif-luxury text-3xl font-bold text-charcoal" id="confirmTitle">Rendez-vous confirmé !</h4>
+          <p class="text-sm text-stone-600" id="confirmSub"></p>
+          <div class="grid grid-cols-2 gap-2.5 max-w-sm mx-auto">
+            <button onclick="downloadICS()" class="py-3 rounded-xl bg-charcoal text-gold text-xs font-bold">🍎 Apple / Outlook (.ics)</button>
+            <a id="gCalLink" href="#" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-sand text-charcoal text-xs font-bold flex items-center justify-center">📅 Google Agenda</a>
+          </div>
+          <button onclick="closeBookingModal()" class="text-xs font-bold text-stone-500 underline pt-2">Fermer</button>
+        </div>
+
+        <!-- Summary Bar -->
+        <div id="bSummaryBar" class="bg-sand border border-borderWarm rounded-2xl p-3.5 flex justify-between items-center text-xs">
+          <div>
+            <div class="font-bold text-charcoal" id="sumSrv">Loc Detox</div>
+            <div class="text-stone-600" id="sumMeta">Avec Marie • 09:00 → 10:30</div>
+          </div>
+          <div class="text-right">
+            <div class="text-stone-500">Total : <strong class="text-charcoal text-sm" id="sumTotal">120 $</strong></div>
+            <div class="font-bold text-goldDark" id="sumDue">Maintenant : 30 $</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bFooterNav" class="bg-white px-5 py-3.5 border-t border-borderWarm flex justify-between">
+        <button id="bPrevBtn" onclick="prevStep()" class="hidden px-4 py-2.5 rounded-xl border border-borderWarm text-xs font-bold">← Retour</button>
+        <div class="flex-1"></div>
+        <button id="bNextBtn" onclick="nextStep()" class="px-6 py-2.5 rounded-xl bg-charcoal text-gold text-sm font-bold">Continuer →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/ladymarie0505@gmail.com';
+    const STORAGE_KEY = 'lady_marie_salon_v3';
+
+    const state = {
+      lang: 'fr',
+      mode: 'client',
+      promo: { active: true, code: 'GLOW15', percent: 15, text: '✨ -15% sur les Boho & Knotless Braids avec le code' },
+      services: [
+        { id: 1, name: 'Loc Detox', cat: 'locs', mins: 90, label: '1h30', price: 120, note: 'Soin purifiant complet' },
+        { id: 2, name: 'Cornrows avec design', cat: 'braids', mins: 80, label: '1h20', price: 120, note: 'Tracés géométriques nets', pop: true },
+        { id: 3, name: 'Fulani braids', cat: 'braids', mins: 160, label: '2h40', price: 120, note: 'Mèches dispo sur place', pop: true },
+        { id: 4, name: 'Twist avec rallonges', cat: 'locs', mins: 160, label: '2h40', price: 120, note: 'Mèches dispo sur place' },
+        { id: 5, name: 'Boho Braids', cat: 'braids', mins: 240, label: '4h', price: 120, note: 'Style bohème ultra-populaire', pop: true },
+        { id: 6, name: 'Chignon aux nattes', cat: 'braids', mins: 240, label: '4h', price: 100, note: 'Élégant & longue tenue' },
+        { id: 7, name: 'Knotless Braids', cat: 'braids', mins: 240, label: '4h', price: 130, note: 'Léger sans tension', pop: true },
+        { id: 8, name: 'Box Braids', cat: 'braids', mins: 240, label: '4h', price: 130, note: 'Classique intemporel' },
+        { id: 9, name: 'Installation de Perruque', cat: 'wigs_care', mins: 240, label: '4h', price: 120, note: 'Frontal / Closure' },
+        { id: 10, name: 'Cornrows simple', cat: 'braids', mins: 240, label: '4h', price: 40, note: 'Cheveux naturels' },
+        { id: 11, name: 'Faux locs', cat: 'locs', mins: 240, label: '4h', price: 120, note: 'Effet locs naturel' },
+        { id: 12, name: 'Twists sans rallonges', cat: 'locs', mins: 240, label: '4h', price: 90, note: 'Vanilles cheveux naturels' },
+        { id: 13, name: 'Locs retwist', cat: 'locs', mins: 240, label: '4h', price: 120, note: 'Reprise racines + soin' },
+        { id: 14, name: 'Coiffure enfants', cat: 'wigs_care', mins: 240, label: '4h', price: 60, note: 'Douceur garantie' },
+        { id: 15, name: 'Lavage / séchage', cat: 'wigs_care', mins: 60, label: '1h', price: 30, note: 'Shampoing & brushing' },
+        { id: 16, name: 'Traitement pour les cheveux', cat: 'wigs_care', mins: 60, label: '1h', price: 60, note: 'Soin profond hydratant' }
+      ],
+      stylists: [
+        { id: 'Marie', name: 'Marie', role: 'Propriétaire', spec: 'Knotless, Locs & Perruques', init: 'M' },
+        { id: 'Bintou', name: 'Bintou', role: 'Coiffeuse Senior', spec: 'Boho & Fulani Braids', init: 'B' },
+        { id: 'Aminata', name: 'Aminata', role: 'Spécialiste Tresses', spec: 'Cornrows & Box Braids', init: 'A' },
+        { id: 'Vanessa', name: 'Vanessa', role: 'Styliste & Soins', spec: 'Twists, Enfants & Soins', init: 'V' }
+      ],
+      filters: { cat: 'all', dur: 'all' },
+      booking: { step: 1, serviceId: 1, stylist: 'Marie', date: '', slot: '09:00', promoApplied: false, payOpt: 'deposit', payMethod: 'interac', lastAppt: null },
+      appointments: [
+        { id: 'RDV-101', date: '2026-12-18', time: '09:00', end: '13:00', client: 'Aïcha Diallo', phone: '(514) 555-0192', service: 'Knotless Braids', stylist: 'Marie', total: 155, paid: 30, status: 'Acompte Interac' },
+        { id: 'RDV-102', date: '2026-12-18', time: '10:00', end: '12:40', client: 'Mélissa Roy', phone: '(438) 555-0148', service: 'Fulani braids', stylist: 'Bintou', total: 120, paid: 120, status: 'Payé intégral' }
+      ],
+      quotes: [
+        { id: 'Q-01', name: 'Inès Benali', phone: '(514) 555-0112', style: 'Boho Braids', msg: 'Longueur mi-dos avec mèches #1B/30 ?', status: 'En attente', offer: null, photo: '' }
+      ],
+      activeQuoteId: 'Q-01',
+      pendingPhotoData: ''
+    };
+
+    const i18n = {
+      fr: {
+        reviews_badge: '(358 avis)', nav_services: 'Services', nav_guide: 'Guide Tailles', nav_team: 'Équipe', nav_gallery: 'Galerie', nav_reviews: 'Avis', nav_contact: 'Adresse',
+        btn_prix_photo: 'Prix Photo', btn_book: 'Réserver', hero_badge: 'Tresses, Locs & Perruques', hero_title_1: 'L’élégance de vos cheveux,', hero_title_2: 'sublimée avec soin.',
+        hero_sub: 'Réservez votre rendez-vous en ligne, envoyez une photo pour connaître votre prix fixe avant d’arriver, et payez votre acompte par Interac en toute simplicité.',
+        hero_cta_book: 'Réserver un rendez-vous', hero_cta_prix: '💬 Demander un Prix Photo', stat_reviews: '358 avis vérifiés', stat_deposit: 'Acompte 30 $ auto', stat_services: 'Styles & soins',
+        pol_tag: 'Confiance & Clarté', pol_title: 'Notre politique de réservation', open_hours_pill: 'Mer-Sam 9h',
+        srv_kicker: 'Menu des prestations', srv_title: 'Nos Services & Tarifs', srv_sub: 'Filtrez par catégorie, recherchez un style ou choisissez selon le temps dont vous disposez.',
+        btn_guide_short: 'Guide Tailles & Longueurs', cat_all: 'Tous (16)', cat_braids: 'Tresses & Braids', cat_locs: 'Locs & Twists', cat_wigs: 'Perruques / Enfants / Soins',
+        dur_lbl: 'Durée :', dur_all: 'Toutes', guide_kicker: 'Comparateur interactif', guide_title: 'Guide des Longueurs & Grosseurs', guide_sub: 'Comparez avant de réserver pour connaître le temps estimé et les suppléments éventuels.',
+        guide_tab_len: 'Longueurs', guide_tab_size: 'Grosseur des sections', team_kicker: 'Savoir-faire', team_title: 'Notre Équipe', gal_title: 'Réalisations du Salon', rev_title: 'Avis Clientes', hours_title: 'Heures d’ouverture', upload_photo: 'Joindre une photo', modal_title: 'Planifier votre rendez-vous'
+      },
+      en: {
+        reviews_badge: '(358 reviews)', nav_services: 'Services', nav_guide: 'Size Guide', nav_team: 'Team', nav_gallery: 'Gallery', nav_reviews: 'Reviews', nav_contact: 'Location',
+        btn_prix_photo: 'Photo Price', btn_book: 'Book Now', hero_badge: 'Braids, Locs & Wigs', hero_title_1: 'The art of your hair,', hero_title_2: 'elevated with care.',
+        hero_sub: 'Book your appointment online, send a photo for a fixed price before arriving, and pay your deposit easily with Interac e-Transfer.',
+        hero_cta_book: 'Book an Appointment', hero_cta_prix: '💬 Request Photo Price', stat_reviews: '358 verified reviews', stat_deposit: '$30 auto-deposit', stat_services: 'Styles & care',
+        pol_tag: 'Trust & Clarity', pol_title: 'Booking Policy', open_hours_pill: 'Wed-Sat 9am',
+        srv_kicker: 'Service Menu', srv_title: 'Services & Starting Prices', srv_sub: 'Filter by category, search a style, or pick by available time.',
+        btn_guide_short: 'Length & Size Guide', cat_all: 'All (16)', cat_braids: 'Braids', cat_locs: 'Locs & Twists', cat_wigs: 'Wigs / Kids / Care',
+        dur_lbl: 'Duration:', dur_all: 'All', guide_kicker: 'Interactive Guide', guide_title: 'Length & Braid Size Guide', guide_sub: 'Compare lengths and sizes before booking to see estimated time and add-on pricing.',
+        guide_tab_len: 'Lengths', guide_tab_size: 'Braid Sizes', team_kicker: 'Craftsmanship', team_title: 'Our Team', gal_title: 'Salon Portfolio', rev_title: 'Client Reviews', hours_title: 'Opening Hours', upload_photo: 'Attach photo', modal_title: 'Schedule Your Appointment'
+      }
+    };
+
+    function showToast(msg, isErr = false) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto bg-charcoal text-cream px-4 py-3 rounded-2xl shadow-xl border ${isErr ? 'border-rose-500' : 'border-gold'} text-xs font-semibold flex justify-between items-center gap-3 animate-fade-up`;
+      el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="text-stone-400">✕</button>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    function copyText(text, label) {
+      const inp = document.createElement('input');
+      inp.value = text;
+      document.body.appendChild(inp);
+      inp.select();
+      document.execCommand('copy');
+      document.body.removeChild(inp);
+      showToast(`${label} "${text}" copié !`);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('langFr').className = lang === 'fr' ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-charcoal text-gold' : 'px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600';
+      document.getElementById('langEn').className = lang === 'en' ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-charcoal text-gold' : 'px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      renderServices();
+    }
+
+    function toggleAppMode() { switchAppMode(state.mode === 'client' ? 'owner' : 'client'); }
+    function switchAppMode(mode) {
+      state.mode = mode;
+      document.getElementById('clientView').classList.toggle('hidden', mode === 'owner');
+      document.getElementById('desktopNav').classList.toggle('hidden', mode === 'owner');
+      document.getElementById('ownerView').classList.toggle('hidden', mode === 'client');
+      document.getElementById('modeToggleLabel').textContent = mode === 'owner' ? 'Vue Cliente' : 'Espace Pro';
+      if (mode === 'owner') renderOwner();
+      else renderServices();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCatFilter(cat) {
+      state.filters.cat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = b.dataset.cat === cat ? 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gold whitespace-nowrap' : 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-charcoal whitespace-nowrap';
+      });
+      renderServices();
+    }
+
+    function setDurFilter(dur) {
+      state.filters.dur = dur;
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        b.className = b.dataset.dur === dur ? 'dur-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-gold text-charcoal whitespace-nowrap' : 'dur-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream border border-borderWarm text-stone-700 whitespace-nowrap';
+      });
+      renderServices();
+    }
+
+    function renderServices() {
+      const q = (document.getElementById('serviceSearch')?.value || '').toLowerCase();
+      const filtered = state.services.filter(s => {
+        const mc = state.filters.cat === 'all' || s.cat === state.filters.cat;
+        const md = state.filters.dur === 'all' || (state.filters.dur === 'short' && s.mins < 120) || (state.filters.dur === 'medium' && s.mins >= 120 && s.mins <= 180) || (state.filters.dur === 'long' && s.mins >= 240);
+        const mq = !q || s.name.toLowerCase().includes(q) || s.note.toLowerCase().includes(q);
+        return mc && md && mq;
+      });
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = filtered.map(s => `
+        <div class="bg-white border border-borderWarm hover:border-gold rounded-3xl p-5 flex flex-col justify-between shadow-xs transition">
+          <div class="space-y-2.5">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-full bg-sand text-charcoal text-xs font-bold">⏱ ${s.label}</span>
+              ${s.pop ? `<span class="px-2.5 py-0.5 rounded-full bg-gold/20 text-goldDark text-[11px] font-bold">★ Populaire</span>` : ''}
+            </div>
+            <h3 class="font-serif-luxury text-2xl font-bold text-charcoal">${s.name}</h3>
+            <p class="text-xs text-stone-500">${s.note}</p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-borderWarm flex items-center justify-between">
+            <div><span class="text-[10px] uppercase text-stone-400 block">${state.lang === 'en' ? 'From' : 'À partir de'}</span><span class="font-serif-luxury text-2xl font-bold">${s.price} $</span></div>
+            <div class="flex gap-1.5">
+              <button onclick="openQuoteFor('${s.name}')" class="p-2.5 rounded-xl bg-sand hover:bg-borderWarm text-charcoal" title="Prix Photo">💬</button>
+              <button onclick="openBookingModal('${s.name}')" class="px-4 py-2 rounded-xl bg-charcoal text-gold text-xs font-bold">${state.lang === 'en' ? 'Book' : 'Réserver'}</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setGuideTab(tab) {
+      document.getElementById('guideLenPanel').classList.toggle('hidden', tab !== 'length');
+      document.getElementById('guideSizePanel').classList.toggle('hidden', tab !== 'size');
+      document.getElementById('gTabLen').className = tab === 'length' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-charcoal text-gold' : 'px-4 py-2 rounded-xl text-xs font-bold text-charcoal';
+      document.getElementById('gTabSize').className = tab === 'size' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-charcoal text-gold' : 'px-4 py-2 rounded-xl text-xs font-bold text-charcoal';
+    }
+
+    function renderTeam() {
+      document.getElementById('teamGrid').innerHTML = state.stylists.map(m => `
+        <div class="bg-white border border-borderWarm rounded-3xl p-5 text-center space-y-3 shadow-xs">
+          <div class="w-14 h-14 rounded-full bg-charcoal text-gold font-serif-luxury text-2xl font-bold mx-auto flex items-center justify-center">${m.init}</div>
+          <div><h3 class="font-serif-luxury text-xl font-bold">${m.name}</h3><div class="text-[11px] font-bold text-goldDark uppercase">${m.role}</div><p class="text-xs text-stone-500 mt-1">${m.spec}</p></div>
+          <button onclick="state.booking.stylist='${m.id}'; openBookingModal();" class="w-full py-2 rounded-xl bg-sand hover:bg-charcoal hover:text-gold text-xs font-bold transition">Réserver avec ${m.name}</button>
+        </div>
+      `).join('');
+    }
+
+    // --- PRIX PHOTO & CHAT ---
+    function toggleChatDrawer(open = null) {
+      const d = document.getElementById('chatDrawer');
+      const show = open !== null ? open : d.classList.contains('hidden');
+      d.classList.toggle('hidden', !show);
+      if (show) {
+        document.getElementById('qStyleSelect').innerHTML = state.services.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+        renderChatFeed();
+      }
+    }
+    function openQuoteFor(styleName) {
+      toggleChatDrawer(true);
+      const sel = document.getElementById('qStyleSelect');
+      if ([...sel.options].some(o => o.value === styleName)) sel.value = styleName;
+    }
+    function previewQuotePhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('qPhotoName').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.pendingPhotoData = ev.target.result;
+        const img = document.getElementById('qPhotoPreview');
+        img.src = state.pendingPhotoData;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+    function renderChatFeed() {
+      document.getElementById('chatFeed').innerHTML = state.quotes.map(q => `
+        <div class="bg-white border border-borderWarm rounded-2xl p-3.5 text-xs space-y-1.5">
+          <div class="flex justify-between font-bold text-charcoal"><span>${q.name} • ${q.style}</span><span class="${q.offer ? 'text-emeraldTrust' : 'text-goldDark'}">${q.status}</span></div>
+          ${q.photo ? `<img src="${q.photo}" class="w-full h-24 object-cover rounded-lg" />` : ''}
+          <p class="text-stone-600">${q.msg}</p>
+          ${q.offer ? `<div class="p-2 rounded-xl bg-emerald-50 border border-emeraldTrust/30 text-emeraldTrust font-bold flex justify-between items-center"><span>Prix fixe : ${q.offer} $</span><button onclick="toggleChatDrawer(false); openBookingModal('${q.style}')" class="px-2.5 py-1 rounded-lg bg-emeraldTrust text-white">Réserver</button></div>` : ''}
+        </div>
+      `).join('');
+    }
+    async function submitPhotoQuote(e) {
+      e.preventDefault();
+      const name = document.getElementById('qClientName').value.trim();
+      const phone = document.getElementById('qClientPhone').value.trim();
+      const email = document.getElementById('qClientEmail').value.trim();
+      const style = document.getElementById('qStyleSelect').value;
+      const msg = document.getElementById('qMessage').value.trim();
+
+      const newQ = { id: 'Q-' + Date.now().toString().slice(-3), name, phone, email, style, msg, status: 'En attente', offer: null, photo: state.pendingPhotoData };
+      state.quotes.unshift(newQ);
+      saveState();
+      renderChatFeed();
+
+      // Send via FormSubmit
+      try {
+        await fetch(FORMSUBMIT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: `Demande Prix Photo - ${style} (${name})`, Nom: name, Telephone: phone, Courriel: email || 'Non fourni', Style: style, Message: msg })
+        });
+      } catch (err) {}
+
+      e.target.reset();
+      state.pendingPhotoData = '';
+      document.getElementById('qPhotoPreview').classList.add('hidden');
+      document.getElementById('qPhotoName').textContent = '';
+      showToast('Demande envoyée à Marie ! Visible aussi dans Espace Pro.');
+    }
+
+    // --- 4-STEP BOOKING ---
+    function openBookingModal(serviceName = null) {
+      document.getElementById('bookingModal').classList.remove('hidden');
+      document.getElementById('bStepsBar').classList.remove('hidden');
+      document.getElementById('bSummaryBar').classList.remove('hidden');
+      document.getElementById('bFooterNav').classList.remove('hidden');
+      document.getElementById('bSuccess').classList.add('hidden');
+
+      const sel = document.getElementById('bServiceSelect');
+      sel.innerHTML = state.services.map(s => `<option value="${s.id}">${s.name} — ${s.label} (${s.price} $)</option>`).join('');
+      if (serviceName) {
+        const f = state.services.find(s => s.name.toLowerCase().includes(serviceName.toLowerCase()));
+        if (f) sel.value = f.id;
+      }
+      const d = new Date(); d.setDate(d.getDate() + 1);
+      document.getElementById('bDate').value = d.toISOString().split('T')[0];
+      state.booking.date = document.getElementById('bDate').value;
+      renderStylistBtns();
+      renderTimeSlots();
+      setStep(1);
+      updateBookingUI();
+    }
+    function openBookingWithAddon(type) {
+      openBookingModal('Knotless Braids');
+      if (type === 'length') document.getElementById('addLength').checked = true;
+      updateBookingUI();
+    }
+    function closeBookingModal() { document.getElementById('bookingModal').classList.add('hidden'); }
+
+    function setStep(n) {
+      state.booking.step = n;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`bStep${i}`).classList.toggle('hidden', i !== n);
+        document.getElementById(`bInd${i}`).className = i === n ? 'text-charcoal font-bold' : i < n ? 'text-emeraldTrust' : 'text-stone-400';
+      }
+      document.getElementById('bPrevBtn').classList.toggle('hidden', n === 1);
+      document.getElementById('bNextBtn').textContent = n === 4 ? 'Confirmer & Réserver ✓' : 'Continuer →';
+      if (n === 3) updatePrepList();
+    }
+    function nextStep() { if (state.booking.step < 4) setStep(state.booking.step + 1); else finalizeBooking(); }
+    function prevStep() { if (state.booking.step > 1) setStep(state.booking.step - 1); }
+
+    function renderStylistBtns() {
+      document.getElementById('bStylistsGrid').innerHTML = state.stylists.map(st => `
+        <button type="button" onclick="state.booking.stylist='${st.id}'; renderStylistBtns(); updateBookingUI();" class="p-2.5 rounded-xl border-2 ${state.booking.stylist === st.id ? 'border-charcoal bg-white font-bold' : 'border-borderWarm bg-white/60'} text-xs text-left">
+          <div>${st.name}</div><div class="text-[10px] text-stone-500">${st.role}</div>
+        </button>
+      `).join('');
+    }
+    function minsToTime(m) { return `${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`; }
+    function timeToMins(t) { const [h,m] = t.split(':').map(Number); return h*60+m; }
+
+    function renderTimeSlots() {
+      const s = state.services.find(x => x.id === Number(document.getElementById('bServiceSelect').value)) || state.services[0];
+      const dur = s.mins + (document.getElementById('addWash').checked ? 45 : 0);
+      const slots = ['09:00','10:00','11:30','13:00','14:30','16:00'];
+      document.getElementById('bSlotsGrid').innerHTML = slots.map(sl => {
+        const end = minsToTime(timeToMins(sl) + dur);
+        const sel = state.booking.slot === sl;
+        return `<button type="button" onclick="state.booking.slot='${sl}'; renderTimeSlots(); updateBookingUI();" class="p-2 rounded-xl border-2 ${sel ? 'border-charcoal bg-charcoal text-gold' : 'border-borderWarm bg-white text-charcoal'} text-xs font-bold">${sl}<div class="text-[10px] font-normal ${sel ? 'text-stone-300' : 'text-stone-400'}">Fin ~ ${end}</div></button>`;
+      }).join('');
+    }
+    function applyPromoCode() {
+      const code = document.getElementById('bPromoInput').value.trim().toUpperCase();
+      const msg = document.getElementById('bPromoMsg');
+      if (state.promo.active && code === state.promo.code.toUpperCase()) {
+        state.booking.promoApplied = true;
+        msg.textContent = `✓ -${state.promo.percent}% appliqué !`;
+        msg.className = 'text-xs font-bold text-emeraldTrust block';
+      } else {
+        state.booking.promoApplied = false;
+        msg.textContent = 'Code invalide.';
+        msg.className = 'text-xs font-bold text-rose-600 block';
+      }
+      updateBookingUI();
+    }
+    function setPayOpt(o) {
+      state.booking.payOpt = o;
+      document.getElementById('payDepBtn').className = o === 'deposit' ? 'p-3 rounded-2xl border-2 border-charcoal bg-white text-left' : 'p-3 rounded-2xl border border-borderWarm bg-white text-left';
+      document.getElementById('payFullBtn').className = o === 'full' ? 'p-3 rounded-2xl border-2 border-charcoal bg-white text-left' : 'p-3 rounded-2xl border border-borderWarm bg-white text-left';
+      updateBookingUI();
+    }
+    function setPayMethod(m) {
+      state.booking.payMethod = m;
+      document.getElementById('mInterac').className = m === 'interac' ? 'py-2.5 rounded-xl border-2 border-charcoal bg-white text-xs font-bold' : 'py-2.5 rounded-xl border border-borderWarm bg-white text-xs font-semibold text-stone-600';
+      document.getElementById('mCard').className = m === 'card' ? 'py-2.5 rounded-xl border-2 border-charcoal bg-white text-xs font-bold' : 'py-2.5 rounded-xl border border-borderWarm bg-white text-xs font-semibold text-stone-600';
+      document.getElementById('interacBox').classList.toggle('hidden', m !== 'interac');
+      document.getElementById('cardBox').classList.toggle('hidden', m !== 'card');
+    }
+    function updatePrepList() {
+      const wash = document.getElementById('addWash').checked;
+      const hair = document.getElementById('addHair').checked;
+      document.getElementById('bPrepList').innerHTML = `
+        <li>• ${wash ? '<strong>Lavage inclus :</strong> Arrivez simplement prête !' : '<strong>Cheveux lavés & démêlés</strong> avant votre arrivée.'}</li>
+        <li>• ${hair ? '<strong>Mèches incluses (+25 $) :</strong> Préparées par Marie.' : '<strong>Apportez vos mèches</strong> (ou cochez l’option à l’étape 1).'}</li>
+        <li>• <strong>Retard max :</strong> Délai de grâce de 15 minutes.</li>
+      `;
+    }
+    function calcTotals() {
+      const s = state.services.find(x => x.id === Number(document.getElementById('bServiceSelect').value)) || state.services[0];
+      let total = s.price + (document.getElementById('addHair').checked ? 25 : 0) + (document.getElementById('addWash').checked ? 30 : 0) + (document.getElementById('addLength').checked ? 20 : 0);
+      if (state.booking.promoApplied && state.promo.active) total = Math.round(total * (1 - state.promo.percent / 100));
+      const due = state.booking.payOpt === 'deposit' ? Math.min(30, total) : total;
+      return { s, total, due };
+    }
+    function updateBookingUI() {
+      const { s, total, due } = calcTotals();
+      const end = minsToTime(timeToMins(state.booking.slot) + s.mins + (document.getElementById('addWash').checked ? 45 : 0));
+      document.getElementById('sumSrv').textContent = `${s.name} • ${s.label}`;
+      document.getElementById('sumMeta').textContent = `Avec ${state.booking.stylist} • ${state.booking.slot} → ${end}`;
+      document.getElementById('sumTotal').textContent = `${total} $`;
+      document.getElementById('sumDue').textContent = `Maintenant : ${due} $`;
+      document.getElementById('payFullAmtLabel').textContent = `Total ${total} $`;
+      document.getElementById('interacAmtBadge').textContent = `${due} $`;
+      document.getElementById('interacRef').textContent = `LM-${s.name.slice(0,4).toUpperCase()}-${due}`;
+    }
+
+    async function finalizeBooking() {
+      const name = document.getElementById('bClientName').value.trim();
+      const phone = document.getElementById('bClientPhone').value.trim();
+      if (!name || !phone) return showToast('Entrez votre nom et téléphone.', true);
+      if (!document.getElementById('bPrepAgree').checked) return showToast('Acceptez la liste de préparation.', true);
+      if (state.booking.payMethod === 'interac' && !document.getElementById('interacSent').checked) return showToast('Confirmez l’envoi du virement Interac.', true);
+
+      const { s, total, due } = calcTotals();
+      const end = minsToTime(timeToMins(state.booking.slot) + s.mins + (document.getElementById('addWash').checked ? 45 : 0));
+      const appt = { id: 'RDV-' + Date.now().toString().slice(-4), date: document.getElementById('bDate').value, time: state.booking.slot, end, client: name, phone, service: s.name, stylist: state.booking.stylist, total, paid: due, status: state.booking.payMethod === 'interac' ? 'Acompte Interac' : 'Carte' };
+      state.appointments.push(appt);
+      state.appointments.sort((a,b) => timeToMins(a.time) - timeToMins(b.time));
+      state.booking.lastAppt = appt;
+      saveState();
+
+      try {
+        await fetch(FORMSUBMIT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: `Nouveau RDV: ${appt.service} (${name})`, Client: name, Telephone: phone, Service: appt.service, Coiffeuse: appt.stylist, Date: appt.date, Horaire: `${appt.time} - ${appt.end}`, Total: `${total}$`, Paye: `${due}$ (${appt.status})` })
+        });
+      } catch (err) {}
+
+      for (let i=1;i<=4;i++) document.getElementById(`bStep${i}`).classList.add('hidden');
+      document.getElementById('bStepsBar').classList.add('hidden');
+      document.getElementById('bSummaryBar').classList.add('hidden');
+      document.getElementById('bFooterNav').classList.add('hidden');
+      document.getElementById('bSuccess').classList.remove('hidden');
+      document.getElementById('confirmTitle').textContent = `Merci ${name} !`;
+      document.getElementById('confirmSub').textContent = `${appt.service} avec ${appt.stylist} le ${appt.date} (${appt.time} → ${appt.end}).`;
+
+      const dtStart = `${appt.date.replace(/-/g,'')}T${appt.time.replace(':','')}00`;
+      const dtEnd = `${appt.date.replace(/-/g,'')}T${appt.end.replace(':','')}00`;
+      document.getElementById('gCalLink').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Coiffure Lady Marie - ' + appt.service)}&dates=${dtStart}/${dtEnd}&location=${encodeURIComponent('251 Boul. de la Concorde O, Laval, QC H7N 6H5')}`;
+      showToast('Rendez-vous confirmé et envoyé !');
+    }
+
+    function downloadICS() {
+      const a = state.booking.lastAppt;
+      if (!a) return;
+      const ds = `${a.date.replace(/-/g,'')}T${a.time.replace(':','')}00`;
+      const de = `${a.date.replace(/-/g,'')}T${a.end.replace(':','')}00`;
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:${ds}\r\nDTEND:${de}\r\nSUMMARY:Coiffure Lady Marie - ${a.service}\r\nLOCATION:251 Boul. de la Concorde O, Laval, QC H7N 6H5\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      link.download = `LadyMarie-${a.id}.ics`;
+      link.click();
+    }
+
+    // --- OWNER DASHBOARD ---
+    function setOwnerTab(t) {
+      document.querySelectorAll('.otab-btn').forEach(b => {
+        b.className = b.dataset.otab === t ? 'otab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-gold whitespace-nowrap' : 'otab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-borderWarm text-charcoal whitespace-nowrap';
+      });
+      document.getElementById('oTabSchedule').classList.toggle('hidden', t !== 'schedule');
+      document.getElementById('oTabQuotes').classList.toggle('hidden', t !== 'quotes');
+      document.getElementById('oTabPromos').classList.toggle('hidden', t !== 'promos');
+    }
+    function renderOwner() {
+      document.getElementById('kpiAppts').textContent = state.appointments.length;
+      document.getElementById('kpiQuotes').textContent = state.quotes.filter(q => !q.offer).length;
+      document.getElementById('kpiPromo').textContent = state.promo.active ? state.promo.code : 'Off';
+      document.getElementById('kpiRev').textContent = state.appointments.reduce((s,a)=>s+a.total,0) + ' $';
+      document.getElementById('pActive').checked = state.promo.active;
+      document.getElementById('pCode').value = state.promo.code;
+      document.getElementById('pPercent').value = state.promo.percent;
+      document.getElementById('pText').value = state.promo.text;
+      renderOwnerSchedule();
+      renderOwnerQuotes();
+      renderOwnerServices();
+    }
+    function renderOwnerSchedule() {
+      const f = document.getElementById('oStylistFilter').value;
+      const items = state.appointments.filter(a => f === 'all' || a.stylist === f);
+      document.getElementById('ownerScheduleList').innerHTML = items.map(a => `
+        <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div><strong class="text-sm text-charcoal">${a.time} → ${a.end}</strong> • <strong class="text-goldDark">${a.service}</strong><div class="text-stone-600">${a.client} (${a.phone}) — Coiffeuse : <strong>${a.stylist}</strong></div></div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emeraldTrust font-bold self-start sm:self-auto">${a.status} (${a.paid}$ / ${a.total}$)</span>
+        </div>
+      `).join('');
+    }
+    function renderOwnerQuotes() {
+      document.getElementById('ownerQuotesList').innerHTML = state.quotes.map(q => `
+        <button onclick="state.activeQuoteId='${q.id}'; renderOwnerQuotes();" class="w-full text-left p-3 rounded-xl border ${state.activeQuoteId===q.id ? 'border-charcoal bg-sand' : 'border-borderWarm bg-cream'} text-xs">
+          <div class="font-bold">${q.name} • ${q.style}</div><div class="text-stone-500 truncate">${q.msg}</div>
+        </button>
+      `).join('');
+      const q = state.quotes.find(x => x.id === state.activeQuoteId) || state.quotes[0];
+      if (!q) return;
+      document.getElementById('ownerQuoteDetail').innerHTML = `
+        <div class="space-y-3">
+          <h4 class="font-serif-luxury text-xl font-bold">${q.name} — ${q.style}</h4>
+          <p class="text-xs text-stone-600">${q.msg}</p>
+          <form onsubmit="replyFixedPrice(event, '${q.id}')" class="flex gap-2">
+            <input type="number" id="offerInput" value="${q.offer || 145}" class="w-24 px-3 py-2 rounded-xl border border-borderWarm text-sm font-bold" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-charcoal text-gold text-xs font-bold">Valider Prix Fixe ($)</button>
+          </form>
+        </div>
+      `;
+    }
+    function replyFixedPrice(e, id) {
+      e.preventDefault();
+      const q = state.quotes.find(x => x.id === id);
+      if (q) { q.offer = Number(document.getElementById('offerInput').value); q.status = 'Validé'; saveState(); renderOwner(); showToast('Prix fixe validé !'); }
+    }
+    function savePromo(e) {
+      e.preventDefault();
+      state.promo = { active: document.getElementById('pActive').checked, code: document.getElementById('pCode').value.trim().toUpperCase(), percent: Number(document.getElementById('pPercent').value), text: document.getElementById('pText').value.trim() };
+      applyPromoUI(); saveState(); renderOwner(); showToast('Promotion mise à jour !');
+    }
+    function applyPromoUI() {
+      document.getElementById('promoBanner').classList.toggle('hidden', !state.promo.active);
+      document.getElementById('promoBannerText').textContent = state.promo.text;
+      document.getElementById('promoBannerCode').textContent = state.promo.code;
+    }
+    function addService(e) {
+      e.preventDefault();
+      const hrs = Number(document.getElementById('nsHours').value);
+      state.services.unshift({ id: Date.now(), name: document.getElementById('nsName').value.trim(), cat: document.getElementById('nsCat').value, mins: Math.round(hrs*60), label: Number.isInteger(hrs)?hrs+'h':`${Math.floor(hrs)}h30`, price: Number(document.getElementById('nsPrice').value), note: 'Mèches dispo sur place' });
+      e.target.reset(); saveState(); renderOwnerServices(); showToast('Service ajouté !');
+    }
+    function renderOwnerServices() {
+      document.getElementById('ownerServicesList').innerHTML = state.services.map(s => `
+        <div class="py-2.5 flex justify-between items-center text-xs">
+          <div><strong class="text-sm">${s.name}</strong> (${s.label})</div>
+          <div class="flex items-center gap-1"><input type="number" value="${s.price}" onchange="updatePrice(${s.id}, this.value)" class="w-16 px-2 py-1 rounded-lg border border-borderWarm text-right font-bold" /><span>$</span></div>
+        </div>
+      `).join('');
+    }
+    function updatePrice(id, val) { const s = state.services.find(x => x.id === id); if (s) { s.price = Number(val); saveState(); showToast('Tarif mis à jour !'); } }
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ promo: state.promo, services: state.services, appointments: state.appointments, quotes: state.quotes })); } catch(e){} }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.promo) state.promo = d.promo;
+        if (d.services?.length) state.services = d.services;
+        if (d.appointments?.length) state.appointments = d.appointments;
+        if (d.quotes?.length) state.quotes = d.quotes;
+      } catch(e){}
+    }
+    function resetData() { localStorage.removeItem(STORAGE_KEY); location.reload(); }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyPromoUI();
+      renderServices();
+      renderTeam();
+    });
+  </script>
+</body>
+</html>
