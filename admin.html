@@ -596,7 +596,7 @@
         `;
       }).join('');
     }
-    }
+
     function toggleSalonStatus() {
       state.salonOpen = !(state.salonOpen !== false);
       saveState();
@@ -838,14 +838,6 @@
     }
 
     // --- SETTINGS ---
-    function changePin(e) {
-      e.preventDefault();
-      const val = document.getElementById('newPinInput').value.trim();
-      if (!/^\d{4}$/.test(val)) return showToast('Le PIN doit contenir 4 chiffres.', true);
-      localStorage.setItem(PIN_KEY, val);
-      document.getElementById('newPinInput').value = '';
-      showToast('Code PIN mis à jour !');
-    }
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
