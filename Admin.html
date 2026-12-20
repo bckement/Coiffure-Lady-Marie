@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace Pro | Coiffure par Lady Marie</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#EFE8DC',
+            espresso: '#2C221E',
+            espressoSoft: '#3D302A',
+            gold: '#B08D57',
+            goldDark: '#8E6F40',
+            emeraldTrust: '#166534',
+            borderWarm: '#E5DCCD'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C221E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif-luxury { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .luxury-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FDFBF8 100%);
+      border: 1px solid rgba(176, 141, 87, 0.22);
+      box-shadow: 0 10px 30px -12px rgba(44, 34, 30, 0.08);
+    }
+    .luxury-card:hover {
+      border-color: rgba(176, 141, 87, 0.55);
+      box-shadow: 0 14px 36px -14px rgba(44, 34, 30, 0.14);
+    }
+    .glass-dark {
+      background: rgba(44, 34, 30, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-white overflow-x-hidden">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-xs sm:max-w-sm w-full pointer-events-none"></div>
+
+  <!-- =================================================================== -->
+  <!-- MAIN OWNER DASHBOARD (NO PIN REQUIRED)                               -->
+  <!-- =================================================================== -->
+  <div id="appShell" class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 bg-espresso text-cream border-b border-gold/30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-gold text-espresso font-serif-luxury font-bold text-lg flex items-center justify-center">LM</div>
+          <div>
+            <div class="font-serif-luxury text-lg sm:text-xl font-bold leading-none text-white">Espace Pro</div>
+            <div class="text-[10px] sm:text-xs text-gold">Coiffure par Lady Marie • Laval</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-cream transition">
+            Voir le site client ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden md:block bg-espressoSoft border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1">
+          <button onclick="switchTab('overview')" data-tab="overview" class="tab-btn px-4 py-3 text-xs font-bold border-b-2 border-gold text-gold transition">📊 Aperçu</button>
+          <button onclick="switchTab('services')" data-tab="services" class="tab-btn px-4 py-3 text-xs font-bold border-b-2 border-transparent text-stone-300 hover:text-white transition">✂️ Services & Prix</button>
+          <button onclick="switchTab('banner')" data-tab="banner" class="tab-btn px-4 py-3 text-xs font-bold border-b-2 border-transparent text-stone-300 hover:text-white transition">📢 Bannière & Annonces</button>
+          <button onclick="switchTab('bookings')" data-tab="bookings" class="tab-btn px-4 py-3 text-xs font-bold border-b-2 border-transparent text-stone-300 hover:text-white transition">📅 Rendez-vous & Demandes</button>
+          <button onclick="switchTab('settings')" data-tab="settings" class="tab-btn px-4 py-3 text-xs font-bold border-b-2 border-transparent text-stone-300 hover:text-white transition">⚙️ Paramètres & Sync</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 md:pb-10">
+
+      <!-- TAB 1: APERÇU / OVERVIEW -->
+      <section id="tab-overview" class="tab-panel space-y-6 animate-fade-up">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-luxury text-3xl font-bold text-espresso">Tableau de bord</h2>
+            <p class="text-xs sm:text-sm text-stone-600">Gérez vos tarifs, promotions et demandes en un seul endroit. Aucun acompte • Tous âges.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-borderWarm rounded-2xl px-4 py-2.5 shadow-xs">
+            <span class="text-xs font-bold text-stone-600">Statut du salon :</span>
+            <button id="salonStatusToggle" onclick="toggleSalonStatus()" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emeraldTrust transition">
+              ● Ouvert
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="luxury-card rounded-3xl p-5 transition">
+            <div class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Services actifs</div>
+            <div class="font-serif-luxury text-4xl font-bold text-espresso mt-1" id="kpiServices">16</div>
+            <div class="text-[11px] text-emeraldTrust font-semibold mt-1">● En ligne sur le menu</div>
+          </div>
+          <div class="luxury-card rounded-3xl p-5 transition">
+            <div class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Revenus estimés</div>
+            <div class="font-serif-luxury text-4xl font-bold text-goldDark mt-1" id="kpiRevenue">0 $</div>
+            <div class="text-[11px] text-stone-500 mt-1">Paiements au salon</div>
+          </div>
+          <div class="luxury-card rounded-3xl p-5 transition">
+            <div class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Rendez-vous</div>
+            <div class="font-serif-luxury text-4xl font-bold text-espresso mt-1" id="kpiBookings">0</div>
+            <div class="text-[11px] text-stone-500 mt-1" id="kpiPromoSub">Promo GLOW15 active</div>
+          </div>
+          <div class="luxury-card rounded-3xl p-5 transition">
+            <div class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Prix Photo</div>
+            <div class="font-serif-luxury text-4xl font-bold text-espresso mt-1" id="kpiQuotes">0</div>
+            <div class="text-[11px] text-goldDark font-semibold mt-1">Demandes en attente</div>
+          </div>
+        </div>
+
+        <!-- Executive Analytics: Stylist Workload & Quick Actions -->
+        <div class="grid lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 luxury-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-borderWarm pb-3">
+              <div>
+                <h3 class="font-serif-luxury text-2xl font-bold text-espresso">Répartition par coiffeuse</h3>
+                <p class="text-xs text-stone-500">Volume de rendez-vous et revenus estimés</p>
+              </div>
+              <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-sand hover:bg-borderWarm text-xs font-bold text-espresso transition">🖨️ Imprimer</button>
+            </div>
+            <div id="stylistAnalytics" class="space-y-3 pt-1"></div>
+          </div>
+
+          <div class="lg:col-span-5 luxury-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-serif-luxury text-2xl font-bold text-espresso border-b border-borderWarm pb-3">Actions rapides</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="openServiceModal()" class="p-4 rounded-2xl bg-sand/80 hover:bg-borderWarm/70 text-left transition border border-borderWarm">
+                <div class="text-lg">➕</div>
+                <div class="text-sm font-bold text-espresso mt-1">Nouveau service</div>
+                <div class="text-[11px] text-stone-500">Style ou tarif</div>
+              </button>
+              <button onclick="switchTab('banner')" class="p-4 rounded-2xl bg-sand/80 hover:bg-borderWarm/70 text-left transition border border-borderWarm">
+                <div class="text-lg">📢</div>
+                <div class="text-sm font-bold text-espresso mt-1">Promo en direct</div>
+                <div class="text-[11px] text-stone-500">Bannière FR/EN</div>
+              </button>
+              <button onclick="openBookingAddModal()" class="p-4 rounded-2xl bg-sand/80 hover:bg-borderWarm/70 text-left transition border border-borderWarm">
+                <div class="text-lg">📅</div>
+                <div class="text-sm font-bold text-espresso mt-1">RDV manuel</div>
+                <div class="text-[11px] text-stone-500">Ajout rapide</div>
+              </button>
+              <a href="index.html" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-espresso text-cream hover:bg-espressoSoft text-left transition block border border-gold/40">
+                <div class="text-lg">🌐</div>
+                <div class="text-sm font-bold text-gold mt-1">Site client</div>
+                <div class="text-[11px] text-stone-300">Aperçu en direct</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SERVICES & PRIX -->
+      <section id="tab-services" class="tab-panel hidden space-y-5 animate-fade-up">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-luxury text-3xl font-bold text-espresso">Services & Prix</h2>
+            <p class="text-xs sm:text-sm text-stone-600">Modifiez vos prix de départ, durées ou masquez un service. Tout se met à jour sur le site client.</p>
+          </div>
+          <button onclick="openServiceModal()" class="inline-flex items-center justify-center gap-2 bg-espresso hover:bg-espressoSoft text-gold font-bold px-5 py-3 rounded-2xl text-xs sm:text-sm shadow-sm transition">
+            + Ajouter un service
+          </button>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="adminServiceSearch" oninput="renderAdminServices()" placeholder="Rechercher un service..." class="flex-1 px-4 py-2.5 rounded-2xl bg-white border border-borderWarm text-sm focus:outline-none focus:border-gold" />
+          <select id="adminCatFilter" onchange="renderAdminServices()" class="px-4 py-2.5 rounded-2xl bg-white border border-borderWarm text-sm font-semibold">
+            <option value="all">Toutes les catégories</option>
+            <option value="braids">Tresses & Braids</option>
+            <option value="locs">Locs & Twists</option>
+            <option value="wigs_care">Perruques / Enfants / Soins</option>
+          </select>
+        </div>
+
+        <div id="adminServicesList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 3: BANNIÈRE & ANNONCES -->
+      <section id="tab-banner" class="tab-panel hidden space-y-5 animate-fade-up">
+        <div>
+          <h2 class="font-serif-luxury text-3xl font-bold text-espresso">Bannière, Annonces & Coordonnées</h2>
+          <p class="text-xs sm:text-sm text-stone-600">Contrôlez la bannière promotionnelle et les informations affichées sur le site client.</p>
+        </div>
+
+        <form onsubmit="saveBannerSettings(event)" class="grid lg:grid-cols-2 gap-5">
+          <!-- Promo Banner -->
+          <div class="bg-white border border-borderWarm rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif-luxury text-2xl font-bold text-espresso">Bannière Promo</h3>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold">
+                <input type="checkbox" id="setPromoActive" class="w-4 h-4 accent-espresso" />
+                <span>Afficher sur le site</span>
+              </label>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-stone-600 block mb-1">Texte de la bannière (FR)</label>
+              <input type="text" id="setPromoText" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm" placeholder="✨ -15% sur les Boho & Knotless Braids avec le code" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-stone-600 block mb-1">Texte de la bannière (EN)</label>
+              <input type="text" id="setPromoTextEn" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm" placeholder="✨ 15% off Boho & Knotless Braids with code" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-bold text-stone-600 block mb-1">Code Promo</label>
+                <input type="text" id="setPromoCode" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm font-bold uppercase" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-stone-600 block mb-1">Rabais (%)</label>
+                <input type="number" id="setPromoPercent" min="0" max="90" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Salon Info -->
+          <div class="bg-white border border-borderWarm rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+            <h3 class="font-serif-luxury text-2xl font-bold text-espresso">Infos du Salon</h3>
+            <div>
+              <label class="text-xs font-bold text-stone-600 block mb-1">Courriel de contact</label>
+              <input type="email" id="setSalonEmail" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-stone-600 block mb-1">Adresse / Secteur</label>
+              <input type="text" id="setSalonAddress" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-bold text-stone-600 block mb-1">Instagram</label>
+                <input type="text" id="setSalonIg" placeholder="@coiffureparladymarie" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-stone-600 block mb-1">Téléphone</label>
+                <input type="text" id="setSalonPhone" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-stone-600 block mb-1">Heures d'ouverture</label>
+              <input type="text" id="setSalonHours" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex justify-end">
+            <button type="submit" class="bg-espresso hover:bg-espressoSoft text-gold font-bold px-8 py-3.5 rounded-2xl text-sm shadow-md transition">
+              💾 Enregistrer et appliquer au site client
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 4: RENDEZ-VOUS & DEMANDES -->
+      <section id="tab-bookings" class="tab-panel hidden space-y-5 animate-fade-up">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-luxury text-3xl font-bold text-espresso">Rendez-vous & Demandes</h2>
+            <p class="text-xs sm:text-sm text-stone-600">Suivez les réservations et demandes Prix Photo enregistrées dans ce navigateur.</p>
+          </div>
+          <button onclick="openBookingAddModal()" class="inline-flex items-center justify-center gap-2 bg-espresso hover:bg-espressoSoft text-gold font-bold px-5 py-3 rounded-2xl text-xs sm:text-sm transition">
+            + Ajouter un RDV manuel
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="setBookingSubTab('appts')" id="subAppts" class="px-4 py-2 rounded-xl text-xs font-bold bg-espresso text-gold transition">Rendez-vous</button>
+          <button onclick="setBookingSubTab('quotes')" id="subQuotes" class="px-4 py-2 rounded-xl text-xs font-bold bg-sand text-espresso transition">Prix Photo & Chat</button>
+        </div>
+
+        <div id="adminBookingsList" class="space-y-3"></div>
+        <div id="adminQuotesList" class="hidden space-y-3"></div>
+      </section>
+
+      <!-- TAB 5: PARAMÈTRES & SYNC -->
+      <section id="tab-settings" class="tab-panel hidden space-y-5 animate-fade-up">
+        <div>
+          <h2 class="font-serif-luxury text-3xl font-bold text-espresso">Paramètres & Synchronisation</h2>
+          <p class="text-xs sm:text-sm text-stone-600">Sauvegardez vos données ou transférez-les entre téléphone et ordinateur.</p>
+        </div>
+
+        <div class="max-w-xl">
+          <!-- Export / Import JSON -->
+          <div class="bg-white border border-borderWarm rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+            <h3 class="font-serif-luxury text-2xl font-bold text-espresso">Sauvegarde & Transfert (JSON)</h3>
+            <p class="text-xs text-stone-600">Exportez toute votre configuration pour la garder en sécurité ou l'importer sur un autre appareil.</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button onclick="exportData()" class="flex-1 py-2.5 rounded-xl bg-sand hover:bg-borderWarm text-espresso text-xs font-bold transition">⬇️ Exporter JSON</button>
+              <label class="flex-1 py-2.5 rounded-xl bg-espresso text-gold text-xs font-bold text-center cursor-pointer hover:bg-espressoSoft transition">
+                ⬆️ Importer JSON
+                <input type="file" accept="application/json" onchange="importData(event)" class="hidden" />
+              </label>
+            </div>
+            <button onclick="resetDefaults()" class="w-full py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-bold transition">
+              Réinitialiser les données par défaut
+            </button>
+          </div>
+        </div>
+
+        <!-- GitHub Pages Sync Info -->
+        <div class="bg-sand/80 border border-gold/40 rounded-3xl p-5 sm:p-6 space-y-2">
+          <h4 class="font-bold text-sm text-espresso">💡 Comment fonctionne la synchronisation sur GitHub Pages ?</h4>
+          <p class="text-xs text-stone-700 leading-relaxed">
+            Ce tableau de bord enregistre vos modifications dans la mémoire locale de votre navigateur (<code>localStorage</code> sous la clé <code>clm_state</code>). Les changements apparaissent <strong>instantanément</strong> sur <code>index.html</code> dans le même navigateur. Comme GitHub Pages est un hébergeur statique gratuit sans base de données serveur, les autres clientes sur leurs propres téléphones verront toujours la version enregistrée dans votre fichier <code>index.html</code> sur GitHub. Utilisez <strong>Exporter JSON</strong> ci-dessus pour transférer vos paramètres entre votre téléphone et votre ordinateur.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-espresso text-cream border-t border-gold/30 grid grid-cols-5 py-1.5 px-1">
+      <button onclick="switchTab('overview')" data-mtab="overview" class="mtab-btn flex flex-col items-center py-1 text-gold">
+        <span class="text-base">📊</span><span class="text-[10px] font-bold">Aperçu</span>
+      </button>
+      <button onclick="switchTab('services')" data-mtab="services" class="mtab-btn flex flex-col items-center py-1 text-stone-400">
+        <span class="text-base">✂️</span><span class="text-[10px] font-bold">Services</span>
+      </button>
+      <button onclick="switchTab('banner')" data-mtab="banner" class="mtab-btn flex flex-col items-center py-1 text-stone-400">
+        <span class="text-base">📢</span><span class="text-[10px] font-bold">Bannière</span>
+      </button>
+      <button onclick="switchTab('bookings')" data-mtab="bookings" class="mtab-btn flex flex-col items-center py-1 text-stone-400">
+        <span class="text-base">📅</span><span class="text-[10px] font-bold">RDV</span>
+      </button>
+      <button onclick="switchTab('settings')" data-mtab="settings" class="mtab-btn flex flex-col items-center py-1 text-stone-400">
+        <span class="text-base">⚙️</span><span class="text-[10px] font-bold">Réglages</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: ADD / EDIT SERVICE -->
+  <div id="serviceModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeServiceModal()" class="fixed inset-0 bg-espresso/75 backdrop-blur-xs"></div>
+    <div class="relative max-w-lg mx-auto my-8 bg-cream rounded-3xl shadow-2xl border border-borderWarm overflow-hidden">
+      <div class="bg-espresso text-cream px-5 py-4 flex justify-between items-center">
+        <h3 class="font-serif-luxury text-2xl font-bold text-white" id="srvModalTitle">Ajouter un service</h3>
+        <button onclick="closeServiceModal()" class="text-stone-300 hover:text-white text-lg">✕</button>
+      </div>
+      <form onsubmit="saveService(event)" class="p-5 space-y-3.5">
+        <input type="hidden" id="srvId" />
+        <div>
+          <label class="text-xs font-bold text-stone-600 block mb-1">Nom du service *</label>
+          <input type="text" id="srvName" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-stone-600 block mb-1">Catégorie</label>
+            <select id="srvCat" class="w-full px-3 py-2.5 rounded-xl bg-white border border-borderWarm text-sm">
+              <option value="braids">Tresses & Braids</option>
+              <option value="locs">Locs & Twists</option>
+              <option value="wigs_care">Perruques / Enfants / Soins</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-stone-600 block mb-1">Prix de départ ($) *</label>
+            <input type="number" id="srvPrice" min="0" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-stone-600 block mb-1">Durée (minutes) *</label>
+            <input type="number" id="srvMins" min="15" step="5" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-stone-600 block mb-1">Texte durée (ex: 2h30)</label>
+            <input type="text" id="srvLabel" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-stone-600 block mb-1">Courte description</label>
+          <input type="text" id="srvNote" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+        </div>
+        <div class="flex items-center gap-4 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+            <input type="checkbox" id="srvPop" class="w-4 h-4 accent-espresso" /> Populaire ★
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+            <input type="checkbox" id="srvActive" checked class="w-4 h-4 accent-emeraldTrust" /> Visible sur le site
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-borderWarm">
+          <button type="button" onclick="closeServiceModal()" class="px-4 py-2.5 rounded-xl border border-borderWarm text-xs font-bold">Annuler</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-espresso text-gold text-xs font-bold">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD MANUAL BOOKING -->
+  <div id="bookingAddModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeBookingAddModal()" class="fixed inset-0 bg-espresso/75 backdrop-blur-xs"></div>
+    <div class="relative max-w-md mx-auto my-8 bg-cream rounded-3xl shadow-2xl border border-borderWarm overflow-hidden">
+      <div class="bg-espresso text-cream px-5 py-4 flex justify-between items-center">
+        <h3 class="font-serif-luxury text-2xl font-bold text-white">Nouveau RDV manuel</h3>
+        <button onclick="closeBookingAddModal()" class="text-stone-300 hover:text-white text-lg">✕</button>
+      </div>
+      <form onsubmit="saveManualBooking(event)" class="p-5 space-y-3">
+        <input type="text" id="mbClient" placeholder="Nom de la cliente *" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+        <input type="tel" id="mbPhone" placeholder="Téléphone *" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+        <select id="mbService" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm font-semibold"></select>
+        <div class="grid grid-cols-2 gap-3">
+          <input type="date" id="mbDate" required class="px-3 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+          <input type="time" id="mbTime" value="10:00" required class="px-3 py-2.5 rounded-xl bg-white border border-borderWarm text-sm" />
+        </div>
+        <select id="mbStylist" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderWarm text-sm">
+          <option value="Marie">Marie</option>
+          <option value="Bintou">Bintou</option>
+          <option value="Aminata">Aminata</option>
+          <option value="Vanessa">Vanessa</option>
+        </select>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBookingAddModal()" class="px-4 py-2.5 rounded-xl border border-borderWarm text-xs font-bold">Annuler</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-espresso text-gold text-xs font-bold">Ajouter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'clm_state';
+
+    const DEFAULT_STATE = {
+      salonOpen: true,
+      promo: {
+        active: true,
+        code: 'GLOW15',
+        percent: 15,
+        text: '✨ -15% sur les Boho & Knotless Braids avec le code',
+        textEn: '✨ 15% off Boho & Knotless Braids with code'
+      },
+      salonInfo: {
+        email: 'ladymarie0505@gmail.com',
+        phone: '(514) 824-6575',
+        address: '251 Boul. de la Concorde O, Laval, QC H7N 6H5',
+        ig: '@coiffureparladymarie',
+        hours: 'Mer – Sam : 9h00 – 19h00 | Dim – Mar : Sur RDV'
+      },
+      services: [
+        { id: 1, name: 'Loc Detox', cat: 'locs', mins: 90, label: '1h30', price: 120, note: 'Soin purifiant complet', active: true },
+        { id: 2, name: 'Cornrows avec design', cat: 'braids', mins: 80, label: '1h20', price: 120, note: 'Tracés géométriques nets', pop: true, active: true },
+        { id: 3, name: 'Fulani braids', cat: 'braids', mins: 160, label: '2h40', price: 120, note: 'Mèches dispo sur place', pop: true, active: true },
+        { id: 4, name: 'Twist avec rallonges', cat: 'locs', mins: 160, label: '2h40', price: 120, note: 'Mèches dispo sur place', active: true },
+        { id: 5, name: 'Boho Braids', cat: 'braids', mins: 240, label: '4h', price: 120, note: 'Style bohème ultra-populaire', pop: true, active: true },
+        { id: 6, name: 'Chignon au nattes', cat: 'braids', mins: 240, label: '4h', price: 100, note: 'Élégant & longue tenue', active: true },
+        { id: 7, name: 'Knotless Braids', cat: 'braids', mins: 240, label: '4h', price: 130, note: 'Léger sans tension', pop: true, active: true },
+        { id: 8, name: 'Box Braids', cat: 'braids', mins: 240, label: '4h', price: 130, note: 'Classique intemporel', active: true },
+        { id: 9, name: 'Installation de Perruque', cat: 'wigs_care', mins: 240, label: '4h', price: 120, note: 'Frontal / Closure', active: true },
+        { id: 10, name: 'Cornrows simple', cat: 'braids', mins: 240, label: '4h', price: 40, note: 'Cheveux naturels', active: true },
+        { id: 11, name: 'Faux locs', cat: 'locs', mins: 240, label: '4h', price: 120, note: 'Effet locs naturel', active: true },
+        { id: 12, name: 'Twists sans rallonges', cat: 'locs', mins: 240, label: '4h', price: 90, note: 'Vanilles cheveux naturels', active: true },
+        { id: 13, name: 'Locs retwist', cat: 'locs', mins: 240, label: '4h', price: 120, note: 'Reprise racines + soin', active: true },
+        { id: 14, name: 'Coiffure enfants', cat: 'wigs_care', mins: 240, label: '4h', price: 60, note: 'Douceur garantie • Tous âges', active: true },
+        { id: 15, name: 'Lavage / séchage', cat: 'wigs_care', mins: 60, label: '1h', price: 30, note: 'Shampoing & brushing', active: true },
+        { id: 16, name: 'Traitement pour les cheveux', cat: 'wigs_care', mins: 60, label: '1h', price: 60, note: 'Soin profond hydratant', active: true }
+      ],
+      appointments: [],
+      quotes: []
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    function showToast(msg, isErr = false) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto bg-espresso text-cream px-4 py-3 rounded-2xl shadow-xl border ${isErr ? 'border-rose-400' : 'border-gold'} text-xs font-semibold flex justify-between items-center gap-3 animate-fade-up`;
+      el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="text-stone-400">✕</button>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    // --- STATE SYNC ---
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state = {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          promo: { ...DEFAULT_STATE.promo, ...(parsed.promo || {}) },
+          salonInfo: { ...DEFAULT_STATE.salonInfo, ...(parsed.salonInfo || {}) },
+          services: Array.isArray(parsed.services) && parsed.services.length ? parsed.services : DEFAULT_STATE.services,
+          appointments: Array.isArray(parsed.appointments) ? parsed.appointments : [],
+          quotes: Array.isArray(parsed.quotes) ? parsed.quotes : []
+        };
+      } catch (e) {}
+    }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      renderKPIs();
+    }
+
+    function initDashboard() {
+      loadState();
+      renderKPIs();
+      renderAdminServices();
+      populateBannerForm();
+      renderAdminBookings();
+      renderAdminQuotes();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = b.dataset.tab === tab
+          ? 'tab-btn px-4 py-3 text-xs font-bold border-b-2 border-gold text-gold transition'
+          : 'tab-btn px-4 py-3 text-xs font-bold border-b-2 border-transparent text-stone-300 hover:text-white transition';
+      });
+      document.querySelectorAll('.mtab-btn').forEach(b => {
+        b.className = b.dataset.mtab === tab
+          ? 'mtab-btn flex flex-col items-center py-1 text-gold'
+          : 'mtab-btn flex flex-col items-center py-1 text-stone-400';
+      });
+    }
+
+    // --- OVERVIEW ---
+    function renderKPIs() {
+      const activeCount = state.services.filter(s => s.active !== false).length;
+      const revenue = state.appointments
+        .filter(a => a.status !== 'Annulé')
+        .reduce((sum, a) => sum + (Number(a.total) || 0), 0);
+
+      document.getElementById('kpiServices').textContent = activeCount;
+      document.getElementById('kpiRevenue').textContent = `${revenue.toLocaleString('fr-CA')} $`;
+      document.getElementById('kpiPromoSub').textContent = state.promo.active ? `Promo ${state.promo.code} (-${state.promo.percent}%)` : 'Bannière masquée';
+      document.getElementById('kpiBookings').textContent = state.appointments.length;
+      document.getElementById('kpiQuotes').textContent = state.quotes.length;
+
+      const btn = document.getElementById('salonStatusToggle');
+      if (state.salonOpen !== false) {
+        btn.textContent = '● Ouvert';
+        btn.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emeraldTrust transition';
+      } else {
+        btn.textContent = '● Fermé temporairement';
+        btn.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 transition';
+      }
+
+      renderStylistAnalytics();
+    }
+
+    function renderStylistAnalytics() {
+      const box = document.getElementById('stylistAnalytics');
+      if (!box) return;
+      const names = ['Marie', 'Bintou', 'Aminata', 'Vanessa'];
+      const totalAppts = Math.max(1, state.appointments.filter(a => a.status !== 'Annulé').length);
+
+      box.innerHTML = names.map(name => {
+        const list = state.appointments.filter(a => a.stylist === name && a.status !== 'Annulé');
+        const count = list.length;
+        const rev = list.reduce((s, a) => s + (Number(a.total) || 0), 0);
+        const pct = Math.min(100, Math.round((count / totalAppts) * 100));
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-espresso">${name}</span>
+              <span class="text-stone-600"><strong class="text-espresso">${count}</strong> RDV • <strong class="text-goldDark">${rev} $</strong></span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-sand overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-espresso to-gold transition-all duration-500" style="width: ${count ? Math.max(pct, 8) : 0}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    }
+    function toggleSalonStatus() {
+      state.salonOpen = !(state.salonOpen !== false);
+      saveState();
+      showToast(state.salonOpen ? 'Salon marqué comme Ouvert' : 'Salon marqué comme Fermé');
+    }
+
+    // --- SERVICES CRUD ---
+    function renderAdminServices() {
+      const q = (document.getElementById('adminServiceSearch')?.value || '').toLowerCase();
+      const cat = document.getElementById('adminCatFilter')?.value || 'all';
+      const list = state.services.filter(s => {
+        const mc = cat === 'all' || s.cat === cat;
+        const mq = !q || s.name.toLowerCase().includes(q) || (s.note || '').toLowerCase().includes(q);
+        return mc && mq;
+      });
+      const el = document.getElementById('adminServicesList');
+      if (!list.length) {
+        el.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-stone-500">Aucun service trouvé.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(s => `
+        <div class="bg-white border ${s.active === false ? 'border-rose-200 opacity-70' : 'border-borderWarm'} rounded-3xl p-4 shadow-xs flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="px-2 py-0.5 rounded-full bg-sand font-bold text-espresso">⏱ ${s.label}</span>
+              <span class="font-bold ${s.active === false ? 'text-rose-600' : 'text-emeraldTrust'}">${s.active === false ? 'Masqué' : 'Visible'}</span>
+            </div>
+            <h4 class="font-serif-luxury text-xl font-bold text-espresso">${s.name} ${s.pop ? '<span class="text-gold text-sm">★</span>' : ''}</h4>
+            <p class="text-xs text-stone-500">${s.note || ''}</p>
+          </div>
+          <div class="pt-3 border-t border-borderWarm flex items-center justify-between">
+            <span class="font-serif-luxury text-2xl font-bold text-espresso">${s.price} $</span>
+            <div class="flex gap-1.5">
+              <button onclick="openServiceModal(${s.id})" class="px-3 py-1.5 rounded-xl bg-sand hover:bg-borderWarm text-xs font-bold">Modifier</button>
+              <button onclick="deleteService(${s.id})" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">🗑</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function openServiceModal(id = null) {
+      document.getElementById('serviceModal').classList.remove('hidden');
+      if (id) {
+        const s = state.services.find(x => x.id === id);
+        if (!s) return;
+        document.getElementById('srvModalTitle').textContent = 'Modifier le service';
+        document.getElementById('srvId').value = s.id;
+        document.getElementById('srvName').value = s.name;
+        document.getElementById('srvCat').value = s.cat;
+        document.getElementById('srvPrice').value = s.price;
+        document.getElementById('srvMins').value = s.mins;
+        document.getElementById('srvLabel').value = s.label;
+        document.getElementById('srvNote').value = s.note || '';
+        document.getElementById('srvPop').checked = !!s.pop;
+        document.getElementById('srvActive').checked = s.active !== false;
+      } else {
+        document.getElementById('srvModalTitle').textContent = 'Ajouter un service';
+        document.getElementById('srvId').value = '';
+        document.getElementById('srvName').value = '';
+        document.getElementById('srvCat').value = 'braids';
+        document.getElementById('srvPrice').value = 120;
+        document.getElementById('srvMins').value = 180;
+        document.getElementById('srvLabel').value = '3h';
+        document.getElementById('srvNote').value = '';
+        document.getElementById('srvPop').checked = false;
+        document.getElementById('srvActive').checked = true;
+      }
+    }
+    function closeServiceModal() { document.getElementById('serviceModal').classList.add('hidden'); }
+    function saveService(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('srvId').value;
+      const item = {
+        id: idVal ? Number(idVal) : Date.now(),
+        name: document.getElementById('srvName').value.trim(),
+        cat: document.getElementById('srvCat').value,
+        price: Number(document.getElementById('srvPrice').value),
+        mins: Number(document.getElementById('srvMins').value),
+        label: document.getElementById('srvLabel').value.trim(),
+        note: document.getElementById('srvNote').value.trim(),
+        pop: document.getElementById('srvPop').checked,
+        active: document.getElementById('srvActive').checked
+      };
+      if (idVal) {
+        const idx = state.services.findIndex(x => x.id === Number(idVal));
+        if (idx >= 0) state.services[idx] = item;
+      } else {
+        state.services.push(item);
+      }
+      saveState();
+      renderAdminServices();
+      closeServiceModal();
+      showToast('Service enregistré !');
+    }
+    function deleteService(id) {
+      state.services = state.services.filter(x => x.id !== id);
+      saveState();
+      renderAdminServices();
+      showToast('Service supprimé.');
+    }
+
+    // --- BANNER & SALON INFO ---
+    function populateBannerForm() {
+      document.getElementById('setPromoActive').checked = !!state.promo.active;
+      document.getElementById('setPromoText').value = state.promo.text || '';
+      document.getElementById('setPromoTextEn').value = state.promo.textEn || '';
+      document.getElementById('setPromoCode').value = state.promo.code || '';
+      document.getElementById('setPromoPercent').value = state.promo.percent || 0;
+      document.getElementById('setSalonEmail').value = state.salonInfo.email || '';
+      document.getElementById('setSalonAddress').value = state.salonInfo.address || '';
+      document.getElementById('setSalonIg').value = state.salonInfo.ig || '';
+      document.getElementById('setSalonPhone').value = state.salonInfo.phone || '';
+      document.getElementById('setSalonHours').value = state.salonInfo.hours || '';
+    }
+    function saveBannerSettings(e) {
+      e.preventDefault();
+      state.promo = {
+        active: document.getElementById('setPromoActive').checked,
+        text: document.getElementById('setPromoText').value.trim(),
+        textEn: document.getElementById('setPromoTextEn').value.trim(),
+        code: document.getElementById('setPromoCode').value.trim().toUpperCase(),
+        percent: Number(document.getElementById('setPromoPercent').value) || 0
+      };
+      state.salonInfo = {
+        email: document.getElementById('setSalonEmail').value.trim(),
+        address: document.getElementById('setSalonAddress').value.trim(),
+        ig: document.getElementById('setSalonIg').value.trim(),
+        phone: document.getElementById('setSalonPhone').value.trim(),
+        hours: document.getElementById('setSalonHours').value.trim()
+      };
+      saveState();
+      showToast('Bannière et infos enregistrées !');
+    }
+
+    // --- BOOKINGS & QUOTES ---
+    function setBookingSubTab(which) {
+      document.getElementById('adminBookingsList').classList.toggle('hidden', which !== 'appts');
+      document.getElementById('adminQuotesList').classList.toggle('hidden', which !== 'quotes');
+      document.getElementById('subAppts').className = which === 'appts' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-espresso text-gold transition' : 'px-4 py-2 rounded-xl text-xs font-bold bg-sand text-espresso transition';
+      document.getElementById('subQuotes').className = which === 'quotes' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-espresso text-gold transition' : 'px-4 py-2 rounded-xl text-xs font-bold bg-sand text-espresso transition';
+    }
+    function renderAdminBookings() {
+      const box = document.getElementById('adminBookingsList');
+      if (!state.appointments.length) {
+        box.innerHTML = `<div class="bg-white border border-borderWarm rounded-3xl p-8 text-center text-sm text-stone-500">Aucun rendez-vous enregistré pour le moment.</div>`;
+        return;
+      }
+      box.innerHTML = state.appointments.map((a, i) => `
+        <div class="bg-white border border-borderWarm rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-espresso text-sm">${a.client} <span class="text-stone-400 font-normal">• ${a.phone}</span></div>
+            <div class="text-xs text-stone-600 mt-0.5">${a.service} avec <strong>${a.stylist}</strong> — ${a.date} à ${a.time} (${a.total} $)</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <select onchange="updateApptStatus(${i}, this.value)" class="px-2.5 py-1.5 rounded-xl bg-sand text-xs font-bold">
+              ${['En attente','Confirmé','Terminé','Annulé'].map(st => `<option value="${st}" ${a.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+            <button onclick="deleteAppt(${i})" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">🗑</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function updateApptStatus(i, val) {
+      state.appointments[i].status = val;
+      saveState();
+      showToast(`Statut mis à jour : ${val}`);
+    }
+    function deleteAppt(i) {
+      state.appointments.splice(i, 1);
+      saveState();
+      renderAdminBookings();
+      showToast('Rendez-vous supprimé.');
+    }
+    function openBookingAddModal() {
+      document.getElementById('bookingAddModal').classList.remove('hidden');
+      document.getElementById('mbService').innerHTML = state.services.map(s => `<option value="${s.name}">${s.name} (${s.price} $)</option>`).join('');
+      const d = new Date(); d.setDate(d.getDate() + 1);
+      document.getElementById('mbDate').value = d.toISOString().split('T')[0];
+    }
+    function closeBookingAddModal() { document.getElementById('bookingAddModal').classList.add('hidden'); }
+    function saveManualBooking(e) {
+      e.preventDefault();
+      const sName = document.getElementById('mbService').value;
+      const sObj = state.services.find(x => x.name === sName);
+      state.appointments.unshift({
+        id: 'RDV-' + Date.now().toString().slice(-4),
+        client: document.getElementById('mbClient').value.trim(),
+        phone: document.getElementById('mbPhone').value.trim(),
+        service: sName,
+        stylist: document.getElementById('mbStylist').value,
+        date: document.getElementById('mbDate').value,
+        time: document.getElementById('mbTime').value,
+        total: sObj ? sObj.price : 120,
+        status: 'Confirmé'
+      });
+      saveState();
+      renderAdminBookings();
+      closeBookingAddModal();
+      e.target.reset();
+      showToast('Rendez-vous manuel ajouté !');
+    }
+
+    function renderAdminQuotes() {
+      const box = document.getElementById('adminQuotesList');
+      if (!state.quotes.length) {
+        box.innerHTML = `<div class="bg-white border border-borderWarm rounded-3xl p-8 text-center text-sm text-stone-500">Aucune demande Prix Photo pour le moment.</div>`;
+        return;
+      }
+      box.innerHTML = state.quotes.map((q, i) => `
+        <div class="bg-white border border-borderWarm rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold text-espresso">${q.name} • ${q.phone} • ${q.style}</span>
+            <span class="font-bold ${q.offer ? 'text-emeraldTrust' : 'text-goldDark'}">${q.status}</span>
+          </div>
+          ${q.photo ? `<img src="${q.photo}" class="w-full max-w-xs h-32 object-cover rounded-xl border border-borderWarm" alt="Photo inspiration" />` : ''}
+          <p class="text-xs text-stone-600">${q.msg}</p>
+          <div class="flex items-center gap-2 pt-1">
+            <input type="number" id="qOffer-${i}" value="${q.offer || ''}" placeholder="Prix ($)" class="w-24 px-2.5 py-1.5 rounded-xl bg-cream border border-borderWarm text-xs font-bold" />
+            <button onclick="sendQuoteOffer(${i})" class="px-3 py-1.5 rounded-xl bg-espresso text-gold text-xs font-bold">Fixer le prix</button>
+            <button onclick="deleteQuote(${i})" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold ml-auto">🗑</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function sendQuoteOffer(i) {
+      const val = Number(document.getElementById(`qOffer-${i}`).value);
+      if (!val) return showToast('Entrez un prix valide.', true);
+      state.quotes[i].offer = val;
+      state.quotes[i].status = `Prix fixé (${val} $)`;
+      saveState();
+      renderAdminQuotes();
+      showToast('Prix fixe enregistré !');
+    }
+    function deleteQuote(i) {
+      state.quotes.splice(i, 1);
+      saveState();
+      renderAdminQuotes();
+      showToast('Demande supprimée.');
+    }
+
+    // --- SETTINGS ---
+    function changePin(e) {
+      e.preventDefault();
+      const val = document.getElementById('newPinInput').value.trim();
+      if (!/^\d{4}$/.test(val)) return showToast('Le PIN doit contenir 4 chiffres.', true);
+      localStorage.setItem(PIN_KEY, val);
+      document.getElementById('newPinInput').value = '';
+      showToast('Code PIN mis à jour !');
+    }
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `LadyMarie-Backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      showToast('Sauvegarde JSON téléchargée !');
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.services) throw new Error('Invalid');
+          state = parsed;
+          saveState();
+          initDashboard();
+          showToast('Données importées avec succès !');
+        } catch (err) {
+          showToast('Fichier JSON invalide.', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+    function resetDefaults() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      initDashboard();
+      showToast('Données réinitialisées par défaut.');
+    }
+
+    window.addEventListener('DOMContentLoaded', initDashboard);
+  </script>
+</body>
+</html>
